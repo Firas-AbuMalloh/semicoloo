@@ -1,0 +1,14 @@
+﻿@model SemiColon.Models.ViewModel.PagedGiftCardsViewModel
+
+<input type="hidden" id="totalCount" value="@Model.TotalCount" />
+
+<div id="result-counter" class="mb-4 text-muted text-end">
+    Showing @(Model.Cards.Count > 0 ? 1 : 0) - @Model.Cards.Count of @Model.TotalCount results
+ </div> 
+
+<div id="cards-container" class="row row--15">
+    @foreach (var card in Model.Cards)
+    {
+        @await Html.PartialAsync("_GiftCardPartial", card)
+    }
+</div>

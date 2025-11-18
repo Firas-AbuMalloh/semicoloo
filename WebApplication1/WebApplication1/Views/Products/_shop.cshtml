@@ -1,0 +1,812 @@
+﻿@{
+
+	Layout = "~/Views/Shared/mainLayoutHeaderFooter.cshtml";
+
+	ViewBag.Title = "Shop";
+
+}
+
+@model SemiColon.Models.ViewModel.PagedGiftCardsViewModel
+
+
+
+<main class="main-wrapper">
+
+	<!-- Start Breadcrumb Area  -->
+
+	<div class="axil-breadcrumb-area">
+
+		<div class="container">
+
+			<div class="row align-items-center">
+
+				<div class="col-lg-6 col-md-8">
+
+					<div class="inner">
+
+						<h1 class="title">Explore All Products</h1>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<!-- End Breadcrumb Area  -->
+	<!-- Start Shop Area  -->
+
+	<div class="axil-shop-area axil-section-gap bg-color-white">
+
+		<div class="container">
+
+			<div class="row">
+
+				<div class="col-lg-3">
+
+					<div class="axil-shop-sidebar">
+
+						<div class="d-lg-none">
+
+							<button class="sidebar-close filter-close-btn"><i class="fas fa-times"></i></button>
+
+						</div>
+
+						<div class="toggle-list product-categories active">
+
+							<h6 class="title">CATEGORIES</h6>
+
+							<div class="shop-submenu">
+
+								<ul class="category-radio-list">
+
+									<li class="current-cat">
+
+										<label>
+
+											<input type="radio" name="category" value="" checked />
+
+											<a class="ms-2">All Categories</a>
+
+										</label>
+
+									</li>
+
+									@foreach (var category in Model.CategoriesWithCount)
+
+									{
+
+										<li class="@(category.Name == Model.SelectedCategory ? "current-cat" : "")">
+
+											<label>
+
+												<input type="radio" name="category" value="@category.Name" @(category.Name == Model.SelectedCategory ? "checked" : "") />
+
+												<a class="ms-2">
+
+													@category.Name
+
+													<span style="color: #FF0000;">(@category.Count)</span>
+
+												</a>
+
+											</label>
+
+										</li>
+
+									}
+
+								</ul>
+
+							</div>
+
+						</div>
+
+
+
+						<div class="toggle-list product-size active">
+
+							<h6 class="title">COUNTRY</h6>
+
+							<div class="shop-submenu">
+
+								<ul id="country-filter-list">
+
+									<li class="@(string.IsNullOrEmpty(Model.SelectedCountry) ? "chosen" : "")">
+
+										<a href="javascript:void(0);" data-country="">All Countries</a>
+
+									</li>
+
+									@foreach (var country in Model.AvailableCountries)
+
+									{
+
+										<li class="@(country.Code == Model.SelectedCountry ? "chosen" : "")">
+
+											<a href="javascript:void(0);" data-country="@country.Code">@country.Name</a>
+
+										</li>
+
+									}
+
+								</ul>
+
+							</div>
+
+						</div>
+
+
+
+
+
+						<div class="toggle-list product-size active">
+
+							<h6 class="title">BRAND</h6>
+
+							<div class="shop-submenu">
+
+								<ul id="brand-filter-list">
+
+									<li class="@(string.IsNullOrEmpty(Model.SelectedBrand) ? "chosen" : "")">
+
+										<a href="javascript:void(0);" data-brand="">All Brands</a>
+
+									</li>
+
+									@foreach (var brand in Model.AvailableBrands)
+
+									{
+
+										<li class="@(brand == Model.SelectedBrand ? "chosen" : "")">
+
+											<a href="javascript:void(0);" data-brand="@brand">@brand</a>
+
+										</li>
+
+									}
+
+								</ul>
+
+							</div>
+
+						</div>
+
+
+
+
+
+
+
+						@* <div class="toggle-list product-color active">
+
+                            <h6 class="title">COLORS</h6>
+
+                            <div class="shop-submenu">
+
+                                <ul>
+
+                                    <li class="chosen"><a href="#" class="color-extra-01"></a></li>
+
+                                    <li><a href="#" class="color-extra-02"></a></li>
+
+                                    <li><a href="#" class="color-extra-03"></a></li>
+
+                                    <li><a href="#" class="color-extra-04"></a></li>
+
+                                    <li><a href="#" class="color-extra-05"></a></li>
+
+                                    <li><a href="#" class="color-extra-06"></a></li>
+
+                                    <li><a href="#" class="color-extra-07"></a></li>
+
+                                    <li><a href="#" class="color-extra-08"></a></li>
+
+                                    <li><a href="#" class="color-extra-09"></a></li>
+
+                                    <li><a href="#" class="color-extra-10"></a></li>
+
+                                    <li><a href="#" class="color-extra-11"></a></li>
+
+                                </ul>
+
+                            </div>
+
+                        </div> *@
+
+						@*  <div class="toggle-list product-size active">
+
+                            <h6 class="title">SIZE</h6>
+
+                            <div class="shop-submenu">
+
+                                <ul>
+
+                                    <li class="chosen"><a href="#">XS</a></li>
+
+                                    <li><a href="#">S</a></li>
+
+                                    <li><a href="#">M</a></li>
+
+                                    <li><a href="#">L</a></li>
+
+                                    <li><a href="#">XL</a></li>
+
+                                    <li><a href="#">XXL</a></li>
+
+                                    <li><a href="#">3XL</a></li>
+
+                                    <li><a href="#">4XL</a></li>
+
+                                </ul>
+
+                            </div>
+
+                        </div> *@
+
+						@*  <div class="toggle-list product-price-range active">
+
+                            <h6 class="title">PRICE</h6>
+
+                            <div class="shop-submenu">
+
+                                <ul>
+
+                                    <li class="chosen"><a href="#">30</a></li>
+
+                                    <li><a href="#">5000</a></li>
+
+                                </ul>
+
+                                <form action="#" class="mt--25">
+
+                                    <div id="slider-range"></div>
+
+                                    <div class="flex-center mt--20">
+
+                                        <span class="input-range">Price: </span>
+
+                                        <input type="text" id="amount" class="amount-range" readonly>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div> *@
+
+						<button class="axil-btn btn-bg-primary">All Reset</button>
+
+					</div>
+
+				</div>
+
+				<div class="col-lg-9">
+
+					<div class="row">
+
+						<div class="col-lg-12">
+
+							<div class="axil-shop-top mb--40">
+
+
+
+								<div class="category-select align-items-center justify-content-lg-evenly justify-content-evenly">
+
+
+
+
+
+
+
+									<div id="result-counter" class="mb-4 text-muted text-end">
+
+										Showing @(Model.Cards.Count > 0 ? 1 : 0) - @Model.Cards.Count of @Model.TotalCount results
+
+									</div>
+
+
+
+									<input type="hidden" id="totalCount" value="@Model.TotalCount" />
+
+									<select class="single-select">
+
+										<option>Short by Latest</option>
+
+										<option>Short by Oldest</option>
+
+										<option>Short by Name</option>
+
+										<option>Short by Price</option>
+
+									</select>
+
+								</div>
+
+								<div style="display: flex; justify-content: space-around; flex-direction: row-reverse; flex-wrap: wrap;align-content: stretch; align-items: baseline;">
+
+									<div class="d-lg-none">
+
+										<button class="product-filter-mobile filter-toggle"><i class="fas fa-filter"></i> FILTER</button>
+
+
+
+									</div>
+
+									<div class="group" style="max-width: 40vh;">
+
+										<svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon">
+
+											<g>
+
+												<path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z">
+
+												</path>
+
+											</g>
+
+										</svg>
+
+
+
+										<input type="search"
+											   id="liveSearch"
+											   class="input"
+											   placeholder="What are you looking for?..."
+											   name="searchbar" />
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+
+					<div id="cards-container" class="row row--15">
+
+						@if (!string.IsNullOrEmpty(Model.SearchTerm))
+
+						{
+
+							<div class="alert alert-info text-center mb-4">
+
+								تم عرض نتائج البحث عن: <strong>@Model.SearchTerm</strong>
+
+							</div>
+
+						}
+
+
+
+						@foreach (var card in Model.Cards)
+
+						{
+
+							@await Html.PartialAsync("_GiftCardPartial", card)
+
+						}
+
+					</div>
+
+					<div class="text-center pt--20">
+
+						<div id="loading-spinner" class="d-none mb-3">
+
+							<div class="spinner-border text-primary" role="status">
+
+								<span class="visually-hidden">Loading...</span>
+
+							</div>
+
+						</div>
+
+						<div id="no-more-msg" style="display:none;" class="alert alert-warning text-center">
+
+							Nothing more to show.
+
+						</div>
+
+
+
+						<a id="load-more-btn" class="axil-btn btn-bg-lighter btn-load-more"
+						   data-page="2"
+						   data-category="@Model.SelectedCategory"
+						   data-country="@Model.SelectedCountry"
+						   data-brand="@Model.SelectedBrand"
+						   data-search="@Model.SearchTerm">
+
+							Load more
+
+						</a>
+
+						<p id="end-message" class="text-muted mt-3 d-none">Nothing to Show.</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</main>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let isLoading = false;
+            let currentFilterController = null;
+
+            function setFiltersDisabled(disabled) {
+                document.querySelectorAll("input[name='category']").forEach(el => el.disabled = disabled);
+                document.querySelectorAll("#country-filter-list a").forEach(el => el.style.pointerEvents = disabled ? "none" : "auto");
+                document.querySelectorAll("#brand-filter-list a").forEach(el => el.style.pointerEvents = disabled ? "none" : "auto");
+                const searchInput = document.getElementById("liveSearch");
+                if (searchInput) searchInput.disabled = disabled;
+            }
+
+            function getSearchTerm() {
+                return document.getElementById("liveSearch")?.value || "";
+            }
+
+            function attachFilterEvents() {
+                const categoryInputs = document.querySelectorAll("input[name='category']");
+                categoryInputs.forEach(el => {
+                    el.addEventListener("change", function () {
+                        if (isLoading) return;
+                        document.querySelectorAll(".category-radio-list li").forEach(li => li.classList.remove("current-cat"));
+                        this.closest("li").classList.add("current-cat");
+
+                        const selectedCategory = this.value;
+                        fetchFilteredCards(selectedCategory, "", "", "", 1);
+                        fetchCountriesAndBrands(selectedCategory);
+                    });
+                });
+
+                document.querySelectorAll("#country-filter-list a").forEach(el => {
+                    el.addEventListener("click", function () {
+                        if (isLoading) return;
+                        document.querySelectorAll("#country-filter-list li").forEach(li => li.classList.remove("chosen"));
+                        this.parentElement.classList.add("chosen");
+
+                        const selectedCountry = this.dataset.country;
+                        const selectedCategory = document.querySelector("input[name='category']:checked")?.value || "";
+                        const selectedBrand = document.querySelector("#brand-filter-list .chosen a")?.dataset.brand || "";
+
+                        fetchFilteredCards(selectedCategory, selectedCountry, selectedBrand, getSearchTerm(), 1);
+                    });
+                });
+
+                document.querySelectorAll("#brand-filter-list a").forEach(el => {
+                    el.addEventListener("click", function () {
+                        if (isLoading) return;
+                        document.querySelectorAll("#brand-filter-list li").forEach(li => li.classList.remove("chosen"));
+                        this.parentElement.classList.add("chosen");
+
+                        const selectedBrand = this.dataset.brand;
+                        const selectedCategory = document.querySelector("input[name='category']:checked")?.value || "";
+                        const selectedCountry = document.querySelector("#country-filter-list .chosen a")?.dataset.country || "";
+
+                        fetchFilteredCards(selectedCategory, selectedCountry, selectedBrand, getSearchTerm(), 1);
+                    });
+                });
+
+                const input = document.getElementById("liveSearch");
+                let searchTimeout;
+                if (input) {
+                    ["input", "keyup"].forEach(evt =>
+                        input.addEventListener(evt, function () {
+                            clearTimeout(searchTimeout);
+                            const term = this.value;
+                            const cursorPosition = this.selectionStart;
+
+                            const selectedCategory = document.querySelector("input[name='category']:checked")?.value || "";
+                            const selectedCountry = document.querySelector("#country-filter-list .chosen a")?.dataset.country || "";
+                            const selectedBrand = document.querySelector("#brand-filter-list .chosen a")?.dataset.brand || "";
+
+                            searchTimeout = setTimeout(() => {
+                                fetchFilteredCards(selectedCategory, selectedCountry, selectedBrand, term, 1);
+                                setTimeout(() => {
+                                    input.focus();
+                                    input.setSelectionRange(cursorPosition, cursorPosition);
+                                }, 50);
+                            }, 300);
+                        })
+                    );
+                }
+            }
+
+            function fetchCountriesAndBrands(category) {
+                const countryList = document.getElementById("country-filter-list");
+                const brandList = document.getElementById("brand-filter-list");
+
+                setFiltersDisabled(true);
+                countryList.innerHTML = `<li><span class="text-muted">Loading countries...</span></li>`;
+                brandList.innerHTML = `<li><span class="text-muted">Loading brands...</span></li>`;
+
+                fetch(`/Products/GetCountriesByCategory?category=${encodeURIComponent(category)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        countryList.innerHTML = `<li class="chosen"><a href="javascript:void(0);" data-country="">All Countries</a></li>`;
+                        data.forEach(country => {
+                            countryList.innerHTML += `<li><a href="javascript:void(0);" data-country="${country.code}">${country.name}</a></li>`;
+                        });
+                        attachFilterEvents();
+                    });
+
+                fetch(`/Products/GetBrandsByCategory?category=${encodeURIComponent(category)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        brandList.innerHTML = `<li class="chosen"><a href="javascript:void(0);" data-brand="">All Brands</a></li>`;
+                        data.forEach(brand => {
+                            if (brand && brand.trim() !== "") {
+                                brandList.innerHTML += `<li><a href="javascript:void(0);" data-brand="${brand}">${brand}</a></li>`;
+                            }
+                        });
+                        attachFilterEvents();
+                    });
+            }
+
+            function fetchFilteredCards(category, country, brand, searchTerm = "", page = 1) {
+            if (currentFilterController) currentFilterController.abort();
+            currentFilterController = new AbortController();
+            isLoading = true;
+            setFiltersDisabled(true);
+            $('#loading-spinner').removeClass('d-none');
+            if (page === 1) $('#cards-container').html('<div class="text-center p-5"><div class="spinner-border"></div></div>');
+
+            const url = `/Products/FilterCards?category=${encodeURIComponent(category)}&country=${encodeURIComponent(country)}&brand=${encodeURIComponent(brand)}&searchTerm=${encodeURIComponent(searchTerm)}&page=${page}`;
+            fetch(url, { signal: currentFilterController.signal })
+                .then(res => res.text())
+                .then(html => {
+                    const wrapper = document.createElement("div");
+                    wrapper.innerHTML = html;
+
+                    if (page === 1) {
+                        const newCardsContainer = wrapper.querySelector("#cards-container") || '<div id="cards-container"></div>';
+                        $('#cards-container').replaceWith(newCardsContainer);
+                        const newTotalCount = wrapper.querySelector("#totalCount") || '<input type="hidden" id="totalCount" value="0">';
+                        $('#totalCount').replaceWith(newTotalCount);
+                        const newResultCounter = wrapper.querySelector("#result-counter") || '<div id="result-counter"></div>';
+                        $('#result-counter').replaceWith(newResultCounter);
+                    } else {
+                        const newCardsHtml = wrapper.querySelector("#cards-container")?.innerHTML || '';
+                        document.getElementById('cards-container').insertAdjacentHTML('beforeend', newCardsHtml);
+                    }
+
+                    // ✅ --- بداية الكود الجديد ---
+                    // تحديث زر "Load More" بالمعلومات الجديدة بعد كل فلترة
+                    const loadMoreBtn = document.getElementById("load-more-btn");
+                    if (loadMoreBtn) {
+                        loadMoreBtn.setAttribute("data-page", "2"); // إعادة الترقيم للبداية بعد أي فلترة جديدة
+                        loadMoreBtn.setAttribute("data-category", category);
+                        loadMoreBtn.setAttribute("data-country", country);
+                        loadMoreBtn.setAttribute("data-brand", brand);
+                        loadMoreBtn.setAttribute("data-search", searchTerm);
+
+                        // التأكد من إظهار الزر وإخفاء رسالة النهاية
+                        loadMoreBtn.classList.remove("d-none");
+                        document.getElementById("end-message")?.classList.add("d-none");
+                    }
+                    // ✅ --- نهاية الكود الجديد ---
+
+
+                    loadUserFavoritesStatus();
+                    attachLoadMoreEvent();
+                })
+                .catch(err => { if (err.name !== "AbortError") console.error("Filter error:", err); })
+                .finally(() => {
+                    isLoading = false;
+                    setFiltersDisabled(false);
+                    $('#loading-spinner').addClass('d-none');
+                });
+        }
+            
+            function attachLoadMoreEvent() {
+                const btn = document.getElementById("load-more-btn");
+                if (!btn) return;
+
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+
+                newBtn.addEventListener("click", function () {
+                    if (isLoading) return;
+                    isLoading = true;
+
+                    const page = parseInt(newBtn.getAttribute("data-page"));
+                    const category = newBtn.getAttribute("data-category") || "";
+                    const country = newBtn.getAttribute("data-country") || "";
+                    const brand = newBtn.getAttribute("data-brand") || "";
+                    const search = newBtn.getAttribute("data-search") || "";
+
+                    const totalCount = parseInt(document.getElementById("totalCount")?.value || "0");
+                    const pageSize = 21;
+                    const alreadyLoaded = (page - 1) * pageSize;
+
+                    if (alreadyLoaded >= totalCount) {
+                        newBtn.classList.add("d-none");
+                        document.getElementById("end-message")?.classList.remove("d-none");
+                        isLoading = false;
+                        return;
+                    }
+
+                    newBtn.disabled = true;
+                    document.getElementById("loading-spinner")?.classList.remove("d-none");
+                    newBtn.innerText = "Loading...";
+
+                    const url = `/Products/LoadMore?page=${page}&category=${encodeURIComponent(category)}&country=${encodeURIComponent(country)}&brand=${encodeURIComponent(brand)}&searchTerm=${encodeURIComponent(search)}`;
+                    fetch(url)
+                        .then(res => res.text())
+                        .then(html => {
+                            if (!html.trim()) {
+                                newBtn.classList.add("d-none");
+                                document.getElementById("end-message")?.classList.remove("d-none");
+                                return;
+                            }
+
+                            document.getElementById("cards-container").insertAdjacentHTML("beforeend", html);
+                            newBtn.setAttribute("data-page", page + 1);
+                            newBtn.disabled = false;
+                            newBtn.innerText = "Load More";
+                            setTimeout(loadUserFavoritesStatus, 100);
+                        })
+                        .catch(err => {
+                            newBtn.disabled = false;
+                            newBtn.innerText = "Error! Try Again";
+                            console.error("🚨 Load error:", err);
+                        })
+                        .finally(() => {
+                            isLoading = false;
+                            document.getElementById("loading-spinner")?.classList.add("d-none");
+                        });
+                });
+            }
+
+            function loadUserFavoritesStatus() {
+                checkLoginStatus(function (isLoggedIn) {
+                    if (isLoggedIn) {
+                        $.get('/Products/GetUserFavorites', function (response) {
+                            if (response.success && response.favorites) {
+                                $('.addToFavoritesBtn i').removeClass('fas text-danger').addClass('far');
+                                response.favorites.forEach(productId => {
+                                    updateHeartIconUI(productId, true);
+                                });
+                            }
+                        });
+                    } else {
+                        const guestFavorites = JSON.parse(localStorage.getItem("guestFavorites") || "[]");
+                        $('.addToFavoritesBtn i').removeClass('fas text-danger').addClass('far');
+                        guestFavorites.forEach(fav => {
+                            updateHeartIconUI(fav.CardID, true);
+                        });
+                    }
+                });
+            }
+
+            // بدء السكربت
+            attachFilterEvents();
+            attachLoadMoreEvent();
+            loadUserFavoritesStatus();
+        });
+    </script>
+}
+
+
+
+<style>
+
+	#loading-spinner .spinner-border {
+		width: 2rem;
+		height: 2rem;
+	}
+
+
+
+
+
+	.group {
+		display: flex;
+		line-height: 28px;
+		align-items: center;
+		position: relative;
+		max-width: 100%;
+		margin-top: 5vh;
+	}
+
+
+
+	.input {
+		font-family: "Montserrat", sans-serif;
+		width: 100%;
+		height: 45px;
+		padding-left: 2.5rem;
+		box-shadow: 0 0 0 1.5px #2b2c37, 0 0 25px -17px #000;
+		border: 0;
+		border-radius: 12px;
+		background-color: #16171d;
+		outline: none;
+		color: #bdbecb;
+		transition: all 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+		cursor: text;
+		z-index: 0;
+	}
+
+
+
+		.input::placeholder {
+			color: #bdbecb;
+		}
+
+
+
+		.input:hover {
+			box-shadow: 0 0 0 2.5px #2f303d, 0px 0px 25px -15px #000;
+		}
+
+
+
+		.input:active {
+			transform: scale(0.95);
+		}
+
+
+
+		.input:focus {
+			box-shadow: 0 0 0 2.5px #2f303d;
+		}
+
+
+
+	.search-icon {
+		position: absolute;
+		left: 1rem;
+		fill: #bdbecb;
+		width: 1rem;
+		height: 1rem;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+</style>
+
+<style>
+
+	/* ✅ القلب عند الإضافة للمفضلة (مملوء - fas) */
+
+	.addToFavoritesBtn i.fas {
+		color: #ff0000; /* أحمر */
+	}
+
+
+
+	/* ✅ القلب في الحالة الافتراضية (فارغ - far) */
+
+	.addToFavoritesBtn i.far {
+		color: #333333; /* رمادي غامق */
+	}
+
+
+
+	/* ✅ القلب أثناء التحميل (fa-spinner) */
+
+	.addToFavoritesBtn i.fa-spinner {
+		color: #999999; /* رمادي فاتح مؤقت */
+	}
+
+</style>
+

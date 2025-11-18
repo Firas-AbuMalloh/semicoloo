@@ -1,0 +1,233 @@
+﻿@{
+    Layout = "~/Views/Shared/mainLayoutHeaderFooter.cshtml";
+    ViewBag.Title = "ٍShop";
+}
+@model IEnumerable<SemiColon.Models.Card>
+
+
+<style>
+    .productss {
+        height: 800px !important;
+        padding-bottom: 40rem !important;
+        overflow-y: scroll !important;
+        scrollbar-width: auto; /* يظهر شريط التمرير بشكل واضح في Firefox */
+        scrollbar-color: #3A3A3A #F5F5F5; /* لون الشريط + الخلفية */
+    }
+
+        /* تنسيق شريط التمرير لمتصفحات Chrome/Edge/Safari */
+        .productss::-webkit-scrollbar {
+            width: 12px; /* عرض أكبر للوضوح */
+        }
+
+        .productss::-webkit-scrollbar-track {
+            background: #F5F5F5;
+            border-radius: 10px;
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1); /* تأثير عمق */
+            border: 1px solid #E0E0E0; /* حدود لتوضيح المسار */
+        }
+
+        .productss::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #3A3A3A, #6D6D6D); /* تدرج لوني */
+            border-radius: 10px;
+            border: 2px solid #F5F5F5; /* حدود بيضاء لفصل الشريط عن المسار */
+            transition: all 0.3s ease; /* حركة سلسة */
+        }
+
+            .productss::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(45deg, #2C2C2C, #5A5A5A); /* تدرج داكن عند التحويم */
+                transform: scale(1.05); /* تكبير بسيط للإشارة إلى التفاعل */
+                cursor: grab; /* أيقونة اليد للإمساك */
+            }
+
+            .productss::-webkit-scrollbar-thumb:active {
+                cursor: grabbing; /* أيقونة اليد أثناء السحب */
+                background: linear-gradient(45deg, #1E1E1E, #4A4A4A);
+            }
+
+    /* رسوم متحركة لفتح الانتباه */
+    @@keyframes pulse-scrollbar {
+        0% {
+            opacity: 0.7;
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0.7;
+        }
+    }
+
+    /* تطبيق الرسوم المتحركة عند التحميل */
+    .productss::-webkit-scrollbar-thumb {
+        animation: pulse-scrollbar 2s infinite;
+    }
+</style>
+<main class="main-wrapper">
+    <!-- Start Breadcrumb Area  -->
+    <div class="axil-breadcrumb-area">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="inner">
+                        @* <ul class="axil-breadcrumb"> *@
+                        @*     <li class="axil-breadcrumb-item"><a href="index.html">Home</a></li> *@
+                        @*     <li class="separator"></li> *@
+                        @*     <li class="axil-breadcrumb-item active" aria-current="page">My Account</li> *@
+                        @* </ul> *@
+                        <h1 class="title">Explore Products </h1>
+                    </div>
+                </div>
+                @* <div class="col-lg-6 col-md-4"> *@
+                @*     <div class="inner"> *@
+                @*         <div class="bradcrumb-thumb"> *@
+                @*             <img src="~/assets/images/product/product-45.png" alt="Image"> *@
+                @*         </div> *@
+                @*     </div> *@
+                @* </div> *@
+            </div>
+        </div>
+    </div>
+    <!-- End Breadcrumb Area  -->
+    <!-- Start Shop Area  -->
+    <div class="axil-shop-area axil-section-gap bg-color-white">
+        <div class="container">
+            @* <div class="row"> *@
+            @*     <div class="col-lg-12"> *@
+            @*         <div class="axil-shop-top"> *@
+            @*             <div class="row"> *@
+
+            @*                 <div class="col-lg-9"> *@
+            @*                     <div class="category-select"> *@
+
+            @*                         <!-- Start Single Select  --> *@
+            @*                         <select class="single-select"> *@
+            @*                             <option>Categories</option> *@
+            @*                             <option>Fashion</option> *@
+            @*                             <option>Electronics</option> *@
+            @*                             <option>Furniture</option> *@
+            @*                             <option>Beauty</option> *@
+            @*                         </select> *@
+            @*                         <!-- End Single Select  --> *@
+            @*                         <!-- Start Single Select  --> *@
+            @*                         <select class="single-select"> *@
+            @*                             <option>Color</option> *@
+            @*                             <option>Red</option> *@
+            @*                             <option>Blue</option> *@
+            @*                             <option>Green</option> *@
+            @*                             <option>Pink</option> *@
+            @*                         </select> *@
+            @*                         <!-- End Single Select  --> *@
+            @*                         <!-- Start Single Select  --> *@
+            @*                         <select class="single-select"> *@
+            @*                             <option>Price Range</option> *@
+            @*                             <option>0 - 100</option> *@
+            @*                             <option>100 - 500</option> *@
+            @*                             <option>500 - 1000</option> *@
+            @*                             <option>1000 - 1500</option> *@
+            @*                         </select> *@
+            @*                         <!-- End Single Select  --> *@
+
+            @*                     </div> *@
+            @*                 </div> *@
+
+            @*                 <div class="col-lg-3"> *@
+            @*                     <div class="category-select mt_md--10 mt_sm--10 justify-content-lg-end"> *@
+            @*                         <!-- Start Single Select  --> *@
+            @*                         <select class="single-select"> *@
+            @*                             <option>Sort by Latest</option> *@
+            @*                             <option>Sort by Name</option> *@
+            @*                             <option>Sort by Price</option> *@
+            @*                             <option>Sort by Viewed</option> *@
+            @*                         </select> *@
+            @*                         <!-- End Single Select  --> *@
+            @*                     </div> *@
+            @*                 </div> *@
+            @*             </div> *@
+            @*         </div> *@
+            @*     </div> *@
+            @* </div> *@
+            <div class="row row--15 productss">
+                <!-- start Single Product  -->
+
+                @foreach (var products in Model)
+                {
+                    <div class="col-xl-3 col-lg-4 col-sm-6">
+                        <div class="axil-product product-style-one has-color-pick mt--40">
+                            <div class="thumbnail">
+                                <a asp-action="productDetails" asp-controller="Products" asp-route-id="@products.Id">
+                                    <img src="~/assets/images/product/@products.ImageUrl" alt="Product Images">
+                                    @* <img src="@products.ImageUrl" alt="Product Images"> *@
+
+                                </a>
+                                <div class="label-block label-right">
+                                    @* <div class="product-badget">20% OFF</div> *@
+                                </div>
+                                <div class="product-hover-action">
+                                    <ul class="cart-action">
+                                        <li class="wishlist">
+                                            <a href="#" class="addToFavoritesBtn" data-product-id="@products.Id">
+                                                <i class="far fa-heart"></i>
+                                            </a>
+                                        </li>
+                                        <li class="select-option">
+                                            <a href="#" class="addToCartBtn" data-product-id="@products.Id">Add to Cart</a>
+                                        </li>
+                                        <li class="quickview">
+                                            <a asp-action="productDetails" asp-controller="Products" asp-route-id="@products.Id">
+                                                <i class="far fa-eye"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="product-content">
+                                <div class="inner">
+                                    <h5 class="title"><a asp-action="productDetails" asp-controller="Products"asp-route-id="@products.Id">@products.CardName</a></h5>
+                                    <div class="product-price-variant">
+                                        <span class="price current-price">$@products.Price</span>
+                                        @* <span class="price old-price">$30</span> *@
+                                    </div>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Single Product  -->
+                }
+
+            </div>
+            <div class="text-center pt--30">
+                <a href="#" class="axil-btn btn-bg-lighter btn-load-more">Load more</a>
+            </div>
+        </div>
+        <!-- End .container -->
+    </div>
+    <!-- End Shop Area  -->
+    <!-- Start Axil Newsletter Area  -->
+    <div class="axil-newsletter-area axil-section-gap pt--0">
+        <div class="container">
+            <div class="etrade-newsletter-wrapper bg_image bg_image--5">
+                <div class="newsletter-content">
+                    <span class="title-highlighter highlighter-primary2"><i class="fas fa-envelope-open"></i>Newsletter</span>
+                    <h2 class="title mb--40 mb_sm--30" style="color:aliceblue">Get weekly update</h2>
+                    <div class="input-group newsletter-form">
+                        <div class="position-relative newsletter-inner mb--15">
+                            <input placeholder="example@gmail.com" type="text">
+                        </div>
+                        <button type="submit" class="axil-btn mb--15 ">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End .container -->
+    </div>
+    <!-- End Axil Newsletter Area  -->
+</main>
+
+<script>
+    document.querySelector('.productss').addEventListener('scroll', function() {
+        this.style.setProperty('--scrollbar-animation', 'none');
+    }, { once: true });
+</script>

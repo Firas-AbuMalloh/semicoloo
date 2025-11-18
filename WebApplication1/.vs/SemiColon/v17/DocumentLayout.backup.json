@@ -1,0 +1,613 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\user\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\user\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\user\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\user\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\user\\signin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\user\\signin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\shared\\master.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\shared\\master.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\shared\\_giftcardlistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\shared\\_giftcardlistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\shared\\mainlayoutheaderfooter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\shared\\mainlayoutheaderfooter.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\shared\\_giftcardpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\shared\\_giftcardpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\mydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\mydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\products\\shop.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\products\\shop.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\giftcardcacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\giftcardcacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\service\\cachewarmerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\service\\cachewarmerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\brandandcountrycacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\brandandcountrycacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\service\\pricingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\service\\pricingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\giftcardsreloadlyapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\giftcardsreloadlyapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\products\\cart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\products\\cart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\viewmodel\\temporarycart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\viewmodel\\temporarycart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\reloadlysyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\reloadlysyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\reloadlyauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\reloadlyauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\giftcardsyncbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\giftcardsyncbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\categorycacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\categorycacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\semicolon.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\semicolon.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\ratelimitattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\ratelimitattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\views\\products\\_shop.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\views\\products\\_shop.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\migrations\\mydbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\migrations\\mydbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\migrations\\20250607034603_makecardidnullableinfavorites.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\migrations\\20250607034603_makecardidnullableinfavorites.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\migrations\\20250607034603_makecardidnullableinfavorites.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\migrations\\20250607034603_makecardidnullableinfavorites.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|c:\\users\\feras.abumallouh\\desktop\\webapplication1\\webapplication1\\servicesapi\\giftcardsyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{839AC8EC-D0E0-402B-AA30-B141683538B2}|WebApplication1\\SemiColon.csproj|solutionrelative:webapplication1\\servicesapi\\giftcardsyncservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\profile.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\User\\profile.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\profile.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\User\\profile.cshtml",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAAAKUAAABqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-03T05:37:09.871Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\PasswordHasher.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\PasswordHasher.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\PasswordHasher.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T06:20:48.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAWwG0AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T06:16:35.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "master.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\master.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\master.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\master.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\master.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAACwAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T06:08:25.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\UserController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAcwCMAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T10:50:08.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAcwBkBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:11:06.567Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "signUp.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\signUp.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\User\\signUp.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\signUp.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\User\\signUp.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAADwvw0AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T06:20:11.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "mainLayoutHeaderFooter.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\mainLayoutHeaderFooter.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\mainLayoutHeaderFooter.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\mainLayoutHeaderFooter.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\mainLayoutHeaderFooter.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAUwKMAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-04T11:10:01.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_GiftCardListPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\_GiftCardListPartial.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\_GiftCardListPartial.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\_GiftCardListPartial.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\_GiftCardListPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T09:17:58.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "signIn.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\signIn.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\User\\signIn.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\User\\signIn.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\User\\signIn.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAADwvw0AAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-04T10:53:30.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\User.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\User.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\User.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAowDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:59:25.308Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_GiftCardPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\_GiftCardPartial.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\_GiftCardPartial.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Shared\\_GiftCardPartial.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\_GiftCardPartial.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAiwCsAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-01T09:19:09.594Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.json",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.json",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAAAwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-30T06:48:59.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:46:22.337Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MyDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\MyDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MyDbContext.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\MyDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MyDbContext.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAA2wEMAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-30T06:56:58.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\appsettings.Development.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-01T13:57:08.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "shop.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\shop.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Products\\shop.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\shop.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Products\\shop.cshtml",
+              "ViewState": "AgIAANIAAAAAAAAAAAAiwN8AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-06T08:45:24.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GiftCardCacheService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardCacheService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\GiftCardCacheService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardCacheService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\GiftCardCacheService.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAwwGUAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:46:32.763Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CacheWarmerService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Service\\CacheWarmerService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Service\\CacheWarmerService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Service\\CacheWarmerService.cs",
+              "RelativeToolTip": "WebApplication1\\Service\\CacheWarmerService.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAMwCAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-06T13:22:59.979Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "BrandAndCountryCacheService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\BrandAndCountryCacheService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\BrandAndCountryCacheService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\BrandAndCountryCacheService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\BrandAndCountryCacheService.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAmwBwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:47:52.737Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PricingService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Service\\PricingService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Service\\PricingService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Service\\PricingService.cs",
+              "RelativeToolTip": "WebApplication1\\Service\\PricingService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAUwCYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:39:27.662Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "cart.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\cart.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Products\\cart.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\cart.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Products\\cart.cshtml",
+              "ViewState": "AgIAALQAAAAAAAAAAAAiwMsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-01T08:54:49.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "GiftCardsReloadlyApi.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\GiftCardsReloadlyApi.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\GiftCardsReloadlyApi.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\GiftCardsReloadlyApi.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\GiftCardsReloadlyApi.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAxwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T12:03:15.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\CartItem.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\CartItem.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAcwB4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:13:10.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "temporaryCart.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\ViewModel\\temporaryCart.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\ViewModel\\temporaryCart.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\ViewModel\\temporaryCart.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\ViewModel\\temporaryCart.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:14:12.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ReloadlySyncService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\ReloadlySyncService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\ReloadlySyncService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\ReloadlySyncService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\ReloadlySyncService.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAmwFwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-02T22:57:39.086Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "CategoryCacheService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\CategoryCacheService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\CategoryCacheService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\CategoryCacheService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\CategoryCacheService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:47:57.594Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ReloadlyAuthService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\ReloadlyAuthService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\ReloadlyAuthService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\ReloadlyAuthService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\ReloadlyAuthService.cs",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAwwHIAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-02T22:43:42.775Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "SemiColon.csproj",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj",
+              "RelativeDocumentMoniker": "WebApplication1\\SemiColon.csproj",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj",
+              "RelativeToolTip": "WebApplication1\\SemiColon.csproj",
+              "ViewState": "AgIAABEAAAAAAAAAAIAwwBsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-07-02T22:55:58.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Models\\ApplicationUser.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\ApplicationUser.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAsAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T10:03:11.244Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "GiftCardSyncBackgroundService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardSyncBackgroundService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\GiftCardSyncBackgroundService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardSyncBackgroundService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\GiftCardSyncBackgroundService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:48:16.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "GiftCardSyncService.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardSyncService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\GiftCardSyncService.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\GiftCardSyncService.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\GiftCardSyncService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:48:21.102Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "RateLimitAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\RateLimitAttribute.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\ServicesApi\\RateLimitAttribute.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\ServicesApi\\RateLimitAttribute.cs",
+              "RelativeToolTip": "WebApplication1\\ServicesApi\\RateLimitAttribute.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-02T22:44:24.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "_shop.cshtml",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\_shop.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Products\\_shop.cshtml",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Views\\Products\\_shop.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Products\\_shop.cshtml",
+              "ViewState": "AgIAAKsCAAAAAAAAAAAIwCwDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-01T08:09:25.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "20250607034603_MakeCardIdNullableInFavorites.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:49:08.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "20250607034603_MakeCardIdNullableInFavorites.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.Designer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.Designer.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.Designer.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\20250607034603_MakeCardIdNullableInFavorites.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:49:08.844Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "MyDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\MyDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Migrations\\MyDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\Migrations\\MyDbContextModelSnapshot.cs",
+              "RelativeToolTip": "WebApplication1\\Migrations\\MyDbContextModelSnapshot.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-01T08:49:09.124Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

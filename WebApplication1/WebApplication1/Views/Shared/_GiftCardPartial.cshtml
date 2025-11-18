@@ -1,0 +1,117 @@
+﻿@model SemiColon.Models.ViewModel.GiftCardViewModel
+
+@functions {
+    // 1. الدالة المساعدة للحصول على رمز العملة
+    public string GetCurrencySymbol(string currencyCode)
+    {
+        switch (currencyCode?.ToUpper())
+        {
+            case "EUR": return "€";
+            case "USD": return "$";
+            case "GBP": return "£";
+            // أضف أي عملات أخرى
+            default: return currencyCode;
+        }
+    }
+}
+
+<div class="col-xl-4 col-sm-6 single-product">
+    <div class="axil-product product-style-one mb--30">
+        <div class="thumbnail">
+            <a asp-action="productDetails"
+               asp-controller="Products"
+               asp-route-id="@Model.ProductId">
+                <img src="@Model.LogoUrl" loading="lazy" alt="@Model.ProductName">
+            </a>
+            <div class="product-hover-action">
+                <ul class="cart-action">
+
+                    <li class="wishlist">
+                        <a href="#" class="addToFavoritesBtn"
+                           data-product-id="@Model.ProductId"
+                           data-source="@Model.Source">
+                            <i class="far fa-heart"></i>
+                        </a>
+                    </li>
+
+                    <li class="select-option">
+                        <a href="#" class="addToCartBtn"
+                           data-product-id="@Model.ProductId"
+                           data-name="@Model.ProductName"
+                           data-image="@Model.LogoUrl"
+                           data-source="@Model.Source"
+                           data-denomination-type="@Model.DenominationType"
+                           @if (Model.DenominationType == "FIXED")
+                           {
+                               // ✅ التصحيح: أرسل قيمة البطاقة الأصلية، وليس السعر النهائي
+                               @:data-price="@Model.MinRecipientDenomination"
+                           }
+                           else if (Model.DenominationType == "RANGE")
+                           {
+                               // --- ✅ START: هذا هو الكود المفقود الذي تم إضافته ---
+                               @:data-min-price="@Model.MinRecipientDenomination"
+                               @:data-max-price="@Model.MaxRecipientDenomination"
+                               // --- ✅ END: نهاية الكود المضاف ---
+                           }
+>
+                            Add to Cart
+                        </a>
+                    </li>
+
+                    <li class="quickview">
+                        <a asp-action="productDetails"
+                           asp-controller="Products"
+                           asp-route-id="@Model.ProductId">
+                            <i class="far fa-eye"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="product-content">
+            <div class="inner">
+                <h5 class="title">
+                    <a asp-action="productDetails"
+                       asp-controller="Products"
+                       asp-route-id="@Model.ProductId">
+                        @Model.ProductName
+                    </a>
+                </h5>
+                <div class="product-price-variant">
+                    @{
+                        // --- ✅ الكود الجديد يبدأ هنا ---
+                        // نحصل على الرمز الصحيح من الموديل
+                        var symbol = GetCurrencySymbol(Model.CurrencyCode);
+                    }
+
+                    @if (Model.DenominationType == "FIXED")
+                    {
+                        // الطلب الثالث: وضع علامة العملة على القيمة (Value)
+                        <div class="price-value">
+                            <span>Value:</span>
+                            <span class="value-amount">@symbol @Model.MinRecipientDenomination?.ToString("0.00")</span>
+                        </div>
+
+                        // الطلب الثاني: وضع السعر كما هو من خاصية العرض
+                        // الطلب الأول: عدم تحويل القيمة (نحن نعرض الأرقام كما هي)
+
+                        <div class="price-cost">
+                            <span class="price current-price" style="font-weight: 700;">$@Model.DisplayPrice?.ToString("0.00")</span>
+                        </div>
+                    }
+                    else if (Model.DenominationType == "RANGE" && Model.MinRecipientDenomination.HasValue)
+                    {
+                        // تعديل هنا أيضًا لعرض الرمز الصحيح
+                        <div class="price-value" title="The value you can choose">
+                            <span style="font-weight: 600;">Value: @symbol@Model.MinRecipientDenomination.Value.ToString("0.00") - @symbol@Model.MaxRecipientDenomination?.ToString("0.00")</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="price current-price">Price Not Available</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,482 @@
+@model IEnumerable<SemiColon.Models.ViewModel.temporaryFavorite>
+@using System.Text.Json;
+@using SemiColon.Models;
+@using System.Linq
+
+@{
+	Layout = "~/Views/Shared/mainLayoutHeaderFooter.cshtml";
+	ViewBag.Title = "My Wishlist";
+	// ✅ استخدام نفس طريقة التحقق المعتمدة لديك في كل مكان
+	var isLoggedIn = !string.IsNullOrEmpty(Context.Session.GetString("UserId"));
+
+	var pricingInfo = ViewData["PricingInfo"] as Dictionary<int, (string Type, decimal? Min, decimal? Max, List<decimal> Prices)>;
+
+}
+
+<main class="main-wrapper">
+	<div class="axil-breadcrumb-area">
+	</div>
+
+	<div class="axil-product-area axil-section-gap">
+		<div class="container">
+			<div id="favorites-container">
+				@if (isLoggedIn)
+				{
+					// === هذا الجزء للمستخدم المسجل (يتم عرضه من السيرفر) ===
+					if (Model != null && Model.Any())
+					{
+
+
+
+
+
+
+
+						<div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 row-cols-1 row--15">
+							@foreach (var item in Model)
+							{
+
+
+
+
+
+								<div class="col" data-product-id="@item.CardID" data-source="@item.CardSource">
+									<div class="axil-product product-style-one mb--30">
+										<div class="thumbnail">
+											<a href="/Products/productDetails?id=@item.CardID">
+												<img class="main-img" src="@item.ImageUrl" alt="Product Image">
+											</a>
+											<div class="product-hover-action">
+												<ul class="cart-action">
+													<li class="select-option">
+														@{
+															// --- بداية الكود المُحسَّن ---
+
+															// 1. الإعدادات الافتراضية
+															var itemType = "UNKNOWN";
+															string priceAttributes = ""; // متغير لتخزين سمات السعر
+
+															// 2. التحقق من وجود معلومات التسعير واستخراجها بأمان
+															if (pricingInfo != null && pricingInfo.TryGetValue(item.CardID, out var info))
+															{
+																itemType = info.Type;
+
+																// 3. بناء السمات بناءً على النوع
+																if (itemType == "RANGE" && info.Min.HasValue && info.Max.HasValue)
+																{
+																	// نستخدم CultureInfo.InvariantCulture لضمان أن الفاصل العشري هو نقطة (.)
+																	var min = info.Min.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+																	var max = info.Max.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+																	priceAttributes = $"data-min-price='{min}' data-max-price='{max}'";
+																}
+																else if (itemType == "FIXED" && info.Prices != null && info.Prices.Any())
+																{
+																	// تحويل قائمة الأسعار إلى سلسلة JSON
+																	var jsonPrices = JsonSerializer.Serialize(info.Prices);
+																	priceAttributes = $"data-fixed-prices='{jsonPrices}'";
+																}
+															}
+														}
+
+														@* 4. إنشاء الزر مع تضمين كافة السمات المطلوبة *@
+														<a href="#" class="axil-btn btn-bg-primary addToCartFromFavsBtn"
+														   data-product-id="@item.CardID"
+														   data-source="@item.CardSource"
+														   data-denomination-type="@itemType"
+														@Html.Raw(priceAttributes)>
+															Add to Cart
+														</a>
+
+														@* --- نهاية الكود المُحسَّن --- *@
+													</li>
+													<li class="quickview">
+														<a href="/Products/productDetails?id=@item.CardID"><i class="far fa-eye"></i></a>
+													</li>
+													<li class="wishlist">
+														<a href="#" class="remove-wishlist" data-product-id="@item.CardID">
+															<i class="fas fa-trash-alt"></i>
+														</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+										<div class="product-content">
+											<div class="inner">
+												<h5 class="title"><a href="/Products/productDetails?id=@item.CardID">@item.CardName</a></h5>
+											</div>
+										</div>
+										
+									</div>
+								</div>
+							}
+							<div class="empty-wishlist-wrapper text-center py-5" style="backdrop-filter: blur(10px)!important; background-color: rgba(255,0,0,0.2)!important; -webkit-backdrop-filter: blur(10px)!important; border-radius: 12px!important;height: fit-content;">
+								
+
+								<p class="mb-4 text-muted">Explore our products and add your favorites to the wishlist.</p>
+								<a asp-controller="Products" asp-action="Shopp" class="axil-btn btn-bg-primary">Explore Products</a>
+							</div>
+						</div>
+					}
+					else
+					 { 
+					@* 	<div class="empty-wishlist-wrapper text-center py-5"> *@
+					@* 		<div class="empty-wishlist-icon mb-4"><i class="far fa-heart" style="font-size: 80px;"></i></div> *@
+					@* 		<h3 class="fw-bold">Your wishlist is empty</h3> *@
+					@* 		<a href="/Products/Shopp" class="axil-btn btn-bg-primary">Explore Products</a> *@
+					@* 	</div> *@
+						<div class="empty-wishlist-wrapper text-center py-5">
+							<div class="empty-wishlist-icon mb-4">
+								<i class="far fa-heart" style="font-size: 80px; color: #FF497C; opacity: 0.5;"></i>
+							</div>
+							<h3 class="fw-bold">Your wishlist is empty</h3>
+							<p class="mb-4 text-muted">Explore our products and add your favorites to the wishlist.</p>
+							<a asp-controller="Products" asp-action="Shopp" class="axil-btn btn-bg-primary">Explore Products</a>
+						</div>
+
+					}
+				}
+				@* إذا كان المستخدم زائراً، سيترك هذا فارغاً للجافاسكريبت *@
+			</div>
+		</div>
+	</div>
+</main>
+
+@section Scripts {
+	<script>
+		$(document).ready(function () {
+
+			  // --- الكود التشخيصي ---
+			  console.log("Page Ready. Document loaded.");
+
+			  var isUserLoggedIn = @(isLoggedIn.ToString().ToLower());
+			  console.log("User is logged in:", isUserLoggedIn);
+
+			  const favoritesContainer = $('#favorites-container');
+						  const emptyWishlistHtml = `<div class="empty-wishlist-wrapper text-center py-5">
+							<div class="empty-wishlist-icon mb-4">
+								<i class="far fa-heart" style="font-size: 80px; color: #FF497C; opacity: 0.5;"></i>
+							</div>
+							<h3 class="fw-bold">Your wishlist is empty</h3>
+							<p class="mb-4 text-muted">Explore our products and add your favorites to the wishlist.</p>
+								<a href="/Products/Shopp" class="axil-btn btn-bg-primary">Explore Products</a>
+						</div>
+		`;
+
+			  function showEmptyWishlist() {
+				  favoritesContainer.html(emptyWishlistHtml);
+			  }
+
+		 // --- منطق الزائر (يعمل فقط إذا كان المستخدم غير مسجل) ---
+		// ✅ الخطوة 2: استخدام نفس اسم المتغير الصحيح في الشرط
+
+
+		if (!isUserLoggedIn) {
+
+			const guestFavorites = JSON.parse(localStorage.getItem("guestFavorites") || "[]");
+
+			if (guestFavorites.length > 0) {
+				favoritesContainer.html('<div class="text-center p-5"><div class="spinner-border text-primary" role="status"></div></div>');
+
+				$.ajax({
+					url: '/Products/GetCardsByIds',
+					method: 'POST',
+					contentType: 'application/json',
+					data: JSON.stringify(guestFavorites),
+					success: function (res) {
+						if (res.success && res.cards && res.cards.length > 0) {
+							let html = '';
+							res.cards.forEach(card => {
+								// بناء كرت المنتج للزائر (مع أيقونة العين وكل البيانات)
+								  let priceAttributes = '';
+						if (card.denominationType === 'RANGE') {
+							priceAttributes = `data-min-price="${card.minPrice}" data-max-price="${card.maxPrice}"`;
+						} else if (card.denominationType === 'FIXED') {
+							// تحويل مصفوفة الأسعار إلى JSON string
+							priceAttributes = `data-fixed-prices='${JSON.stringify(card.fixedPrices)}'`;
+						}
+
+						// 2. بناء HTML للبطاقة باستخدام البيانات الجديدة والسمات
+						html += `
+							<div class="col" data-product-id="${card.cardID}" data-source="${card.cardSource || 'local'}">
+								<div class="axil-product product-style-one mb--30">
+									<div class="thumbnail">
+										<a href="/Products/productDetails?id=${card.cardID}"><img class="main-img" src="${card.imageUrl}" alt="Product"></a>
+										<div class="product-hover-action">
+											<ul class="cart-action">
+												<li class="select-option">
+		@* الزر الجديد والمُحسَّن *@
+													<a href="#" class="axil-btn btn-bg-primary addToCartFromFavsBtn"
+													   data-product-id="${card.cardID}"
+													   data-source="${card.cardSource}"
+													   data-denomination-type="${card.denominationType}"
+													   ${priceAttributes}>
+														Add to Cart
+													</a>
+												</li>
+												<li class="quickview"><a href="/Products/productDetails?id=${card.cardID}"><i class="far fa-eye"></i></a></li>
+												<li class="wishlist"><a href="#" class="remove-wishlist" data-product-id="${card.cardID}"><i class="fas fa-trash-alt"></i></a></li>
+											</ul>
+										</div>
+									</div>
+									<div class="product-content"><div class="inner"><h5 class="title"><a href="/Products/productDetails?id=${card.cardID}">${card.cardName}</a></h5></div>
+									
+									</div>
+
+								</div>
+							</div>`;
+
+							});
+							favoritesContainer.html(`<div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 row-cols-1 row--15">${html}</div>`);
+						} else {
+						   showEmptyWishlist();
+						}
+					},
+					error: () => showEmptyWishlist()
+				});
+			} else {
+				showEmptyWishlist();
+			}
+		}
+
+		   // --- معالج حدث الحذف من المفضلة (خاص بهذه الصفحة) ---
+		// --- استبدل هذا الكود بالكامل داخل $(document).ready ---
+
+		$(document).on('click', '.remove-wishlist', function (e) {
+			e.preventDefault();
+			var $btn = $(this);
+			var $productCard = $btn.closest('.col');
+			var productId = $btn.data('product-id');
+
+			// ✅ هنا قمنا بتمرير متغير isUserLoggedIn من الأعلى
+			var isUserLoggedIn = @(isLoggedIn.ToString().ToLower());
+			var cardSource = $productCard.data('source'); // ما زلنا بحاجته للمستخدم المسجل
+
+			// --- بداية التعديل ---
+
+			// 1. تبسيط الشرط الخاص بالزائر
+			if (!isUserLoggedIn) {
+				// منطق الحذف للزائر (يعمل دائماً طالما هو زائر)
+				let guestFavorites = JSON.parse(localStorage.getItem("guestFavorites") || "[]");
+				// الحذف من مصفوفة اللوكال ستورج
+				guestFavorites = guestFavorites.filter(f => f.CardID != productId);
+				localStorage.setItem("guestFavorites", JSON.stringify(guestFavorites));
+
+				// إزالة الكرت من الواجهة
+				$productCard.fadeOut(300, function() {
+					$(this).remove();
+					if ($('#favorites-container .col').length === 0) showEmptyWishlist();
+				});
+
+				// تحديث عدد المفضلة في الهيدر
+				updateFavoritesCount(); // تأكد من أن هذه الدالة موجودة في السكريبت العام
+			}
+			// 2. منطق المستخدم المسجل يبقى كما هو
+			else if (isUserLoggedIn) {
+				// منطق الحذف للمستخدم المسجل (عبر AJAX)
+				$.ajax({
+					url: '/Products/addToFavorites',
+					type: 'POST',
+					data: { id: productId, cardSource: cardSource },
+					success: function (response) {
+						if (response.success && !response.added) {
+							$productCard.fadeOut(300, function() {
+								$(this).remove();
+								if ($('#favorites-container .col').length === 0) showEmptyWishlist();
+							});
+							updateFavoritesCount(); // تأكد من أن هذه الدالة موجودة
+						}
+					}
+				});
+			}
+			// --- نهاية التعديل ---
+		});
+
+				// --- استبدل هذا الكود بالكامل داخل $(document).ready ---
+
+		// --- استبدل هذا المعالج بالكامل ---
+
+		// --- استبدل هذا المعالج بالكامل ---
+
+		$(document).on('click', '.addToCartFromFavsBtn', function(e) {
+			e.preventDefault();
+			const $btn = $(this);
+			const productId = $btn.data('product-id');
+			const cardSource = $btn.data('source');
+			const denominationType = $btn.data('denomination-type');
+
+			// دالة الإضافة للسلة (تبقى كما هي)
+			function sendAddToCartRequest(price, pId, cSource) {
+				// ... (لا تغييرات هنا)
+				if (price === null || price === undefined || price === "") {
+					Toast.fire({ icon: 'error', title: 'Please select a valid price.' });
+					return;
+				}
+				const originalText = $btn.html();
+				$btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+				$.ajax({
+					url: '/Products/addToCart',
+					type: 'POST',
+					data: { id: pId, quantity: 1, cardSource: cSource, selectedPrice: price },
+					success: function (response) {
+						if (response.success) {
+							Toast.fire({ icon: 'success', title: response.message || 'Added to cart!' });
+							updateGlobalCartCount();
+						} else {
+							Toast.fire({ icon: 'error', title: response.message || 'Failed to add.' });
+						}
+					},
+					error: () => Toast.fire({ icon: 'error', title: 'An error occurred.' }),
+					complete: () => $btn.prop('disabled', false).html(originalText)
+				});
+			}
+
+			// --- بداية التعديلات والتحسينات ---
+
+			if (denominationType === 'RANGE') {
+				const minPrice = parseFloat($btn.data('min-price'));
+				const maxPrice = parseFloat($btn.data('max-price'));
+
+				Swal.fire({
+					title: 'Enter Custom Price',
+					html: `Price must be between <b>$${minPrice.toFixed(2)}</b> and <b>$${maxPrice.toFixed(2)}</b>`,
+					input: 'text',
+					inputAttributes: { autocapitalize: 'off', inputmode: 'decimal' },
+
+					// ✅ 1. تحديد الأزرار
+					showCancelButton: true,
+					confirmButtonText: 'Add to Cart',
+					cancelButtonText: 'Cancel',
+
+					// ✅ 2. إضافة مدقق الإدخال
+					inputValidator: (value) => {
+						if (!value) {
+							return 'You need to enter a price!'; // رسالة عند ترك الحقل فارغاً
+						}
+						const price = parseFloat(value.replace(',', '.'));
+						if (isNaN(price) || price < minPrice || price > maxPrice) {
+							// رسالة الخطأ التي ستظهر باللون الأحمر تحت الحقل
+							return `Price must be between $${minPrice.toFixed(2)} and $${maxPrice.toFixed(2)}.`;
+						}
+						// إذا كان الإدخال صحيحاً، لا نرجع أي شيء
+						return null;
+					}
+				}).then((result) => {
+					if (result.isConfirmed) {
+						sendAddToCartRequest(result.value, productId, cardSource);
+					}
+				});
+
+			} else if (denominationType === 'FIXED') {
+				let prices = $btn.data('fixed-prices');
+				if (typeof prices === 'string') { try { prices = JSON.parse(prices); } catch (err) { return; } }
+				if (!prices || !Array.isArray(prices) || prices.length === 0) { return; }
+
+				if (prices.length === 1) {
+					sendAddToCartRequest(prices[0], productId, cardSource);
+					return;
+				}
+
+				const inputOptions = {};
+				prices.forEach(price => { inputOptions[price] = `$${parseFloat(price).toFixed(2)}`; });
+
+				Swal.fire({
+					title: 'Select a Price',
+					input: 'radio',
+					inputOptions: inputOptions,
+
+					// ✅ 1. تحديد الأزرار
+					showCancelButton: true,
+					confirmButtonText: 'Add to Cart',
+					cancelButtonText: 'Cancel',
+
+					// ✅ 2. إضافة مدقق الإدخال
+					inputValidator: (value) => {
+						if (!value) {
+							// رسالة الخطأ التي ستظهر عند عدم الاختيار
+							return 'You need to choose a price!';
+						}
+						return null;
+					}
+				}).then((result) => {
+					if (result.isConfirmed) {
+						sendAddToCartRequest(result.value, productId, cardSource);
+					}
+				});
+			}
+		});
+		
+	});
+	</script>
+}
+
+
+<style>
+	/* ---------------------------------------------------- */
+	/* --- START: Custom SweetAlert Radio Button Style --- */
+	/* ---------------------------------------------------- */
+
+	.swal2-html-container {
+		overflow: visible !important;
+	}
+
+	.swal2-radio input[type="radio"] {
+		display: none;
+	}
+
+	.swal2-radio {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 10px;
+	}
+
+		.swal2-radio .swal2-label {
+			border: 1px solid #e0e0e0;
+			border-radius: 50px;
+			padding: 8px 16px;
+			cursor: pointer;
+			transition: all 0.2s ease-in-out;
+			display: inline-block;
+			min-width: 70px;
+			text-align: center;
+			font-weight: 700;
+		}
+
+			.swal2-radio .swal2-label:hover {
+				border-color: #0d6efd;
+				color: #0d6efd;
+			}
+
+		.swal2-radio input[type="radio"]:checked + .swal2-label {
+			background-color: #0d6efd;
+			color: #ffffff;
+			border-color: #0d6efd;
+		}
+
+	/* This style now ONLY applies to the main popup, not the toast. */
+	.swal2-popup #swal2-title {
+		font-size: 24px !important;
+		margin-bottom: 0 !important;
+	}
+
+	/* --- START: SweetAlert Toast Style Fix --- */
+
+	/* ✅ --- THE FINAL, GUARANTEED FIX --- ✅ */
+	/* By using the ID selector, this rule is now as specific as the one above.
+		   Since it comes later in the stylesheet, it will win for toasts.
+		*/
+	.swal2-toast #swal2-title {
+		font-size: 1em !important;
+		color: #555;
+		margin: 0.5em 1em;
+	}
+
+	.swal2-toast .swal2-icon {
+		width: 1.5em;
+		height: 1.5em;
+		margin: 0.25em;
+	}
+
+	/* --- END: SweetAlert Toast Style Fix --- */
+</style>

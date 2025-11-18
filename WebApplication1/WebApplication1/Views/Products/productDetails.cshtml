@@ -1,0 +1,337 @@
+﻿@model SemiColon.Models.ViewModel.SingleDetailsViewModel
+@{
+	Layout = "~/Views/Shared/mainLayoutHeaderFooter.cshtml";
+	ViewBag.Title = "Product Details";
+}
+
+<main class="main-wrapper">
+	<div class="axil-single-product-area axil-section-gap pb--0 bg-color-white">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="single-product-thumbnail-wrap zoom-gallery">
+						<div class="single-product-thumbnail product-large-thumbnail-3 axil-product">
+							<div class="thumbnail">
+								<img src="@Model.singleCard.LogoUrl" alt="Product Image" class="img-fluid rounded shadow" />
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg-6">
+					<div class="single-product-content">
+						<div class="inner">
+							<br />
+							<h2 class="product-title">@Model.singleCard.ProductName</h2>
+							<ul class="product-meta">
+								<li><i class="fal fa-check"></i> In stock</li>
+								<li><i class="fal fa-check"></i>Brand: @Model.singleCard.Brand</li>
+								<li><i class="fal fa-check"></i>Country: @Model.singleCard.CountryName</li>
+							</ul>
+							<p class="description">@Model.singleCard.RedeemInstruction</p>
+
+							<div class="product-variations-wrapper">
+								@if (Model.singleCard.DenominationType == "RANGE")
+								{
+									<p class="fw-bold text-success">Price: $@Model.singleCard.MinRecipientDenomination ~ $@Model.singleCard.MaxRecipientDenomination</p>
+									<label>Enter your custom amount:</label>
+									<input type="number" autocomplete="off" name="customAmount" class="input" placeholder="Enter amount" min="@Model.singleCard.MinRecipientDenomination" max="@Model.singleCard.MaxRecipientDenomination">
+									<div id="price-validation-message" class="text-danger mt-2" style="display: none;"></div>
+								}
+								else if (Model.singleCard.DenominationType == "FIXED")
+								{
+									<h6 class="title">Choose a fixed price:</h6>
+									<div class="product-details-page">
+										<div class="axil-shop-sidebar">
+											<div class="product-size">
+
+												<ul class="range-variant" id="price-filter-list">
+													@foreach (var price in Model.singleCard.GiftCardPricesReloadlyApis)
+													{
+														// ✅ 1. نقارن ونعرض دائماً سعر المستلم (قيمة البطاقة)
+														var recipientPriceValue = price.RecipientAmount ?? 0m;
+														var recipientPriceStr = recipientPriceValue.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+														var selectedPriceStr = Model.SelectedPrice?.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+														var isSelected = recipientPriceStr == selectedPriceStr;
+
+														// ✅ 2. نستخدم RecipientAmount في كل مكان: للعرض، وللحفظ في data-price
+														<li class="price-option @(isSelected ? "chosen" : "")" data-price="@recipientPriceValue.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+															<a href="javascript:void(0);">$@recipientPriceStr</a>
+														</li>
+													}
+												</ul>
+											</div>
+										</div>
+									</div>
+									<input type="hidden" id="selectedPrice" name="selectedPrice" value="@Model.SelectedPrice" />
+								}
+							</div>
+							<br />
+
+							<div class="product-action-wrapper d-flex align-items-center gap-3">
+								<div class="pro-qty">
+									<span class="dec qtybtn">-</span>
+									<input type="number" id="product-quantity" value="1" min="1" readonly>
+									<span class="inc qtybtn">+</span>
+								</div>
+
+								<a href="#"
+								   class="axil-btn btn-bg-primary addToCartBtn"
+								   data-product-id="@Model.singleCard.Id"
+								   data-source="Reloadly"
+								   data-denomination-type="@Model.singleCard.DenominationType"
+								   data-min-price="@(Model.singleCard.MinSenderDenomination)"
+								   data-max-price="@(Model.singleCard.MaxSenderDenomination)">
+									Add to Cart
+								</a>
+
+								<a href="#"
+								   class="axil-btn wishlist-btn addToFavoritesBtn"
+								   data-product-id="@Model.singleCard.Id"
+								   data-source="Reloadly"
+								   data-price="@Model.SelectedPrice">
+									<i class="far fa-heart"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br />
+	<br />
+</main>
+
+
+
+@section Scripts {
+	<script>
+		$(document).ready(function () {
+
+		   // --- هذا الكود لم يتغير ---
+		let selectedPrice = @(Model.SelectedPrice.HasValue ? Model.SelectedPrice.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "null");
+		const denominationType = '@Model.singleCard.DenominationType';
+		$('.price-option').on('click', function () {
+			$('.price-option').removeClass('chosen');
+			$(this).addClass('chosen');
+			selectedPrice = $(this).data('price');
+		});
+		$('.pro-qty .qtybtn').on('click', function () {
+			var $button = $(this);
+			var oldValue = parseInt($button.parent().find('input').val());
+			var newVal = $button.hasClass('inc') ? (oldValue + 1) : ((oldValue > 1) ? (oldValue - 1) : 1);
+			$button.parent().find('input').val(newVal);
+		});
+		// --- نهاية الكود الذي لم يتغير ---
+
+
+		// --- التعديل يبدأ هنا ---
+		$('.addToCartBtn').on('click', function (e) {
+			e.preventDefault();
+			e.stopPropagation();
+
+			const $btn = $(this);
+			const $customAmountInput = $('input[name="customAmount"]');
+			const $validationMessage = $('#price-validation-message');
+			let priceToSend = null;
+
+			$validationMessage.hide();
+			$customAmountInput.removeClass('input-error'); // ✅ إزالة class الخطأ عند المحاولة الجديدة
+
+			if (denominationType === 'FIXED') {
+				if (!selectedPrice) {
+					Toast.fire({ icon: 'error', title: 'Please choose a price first!' });
+					return;
+				}
+				priceToSend = selectedPrice;
+			} else if (denominationType === 'RANGE') {
+				const customAmount = parseFloat($customAmountInput.val());
+				const minAmount = parseFloat($btn.data('min-price'));
+				const maxAmount = parseFloat($btn.data('max-price'));
+
+				if (isNaN(customAmount) || customAmount < minAmount || customAmount > maxAmount) {
+					const errorMessage = `Price must be between $${minAmount.toFixed(2)} and $${maxAmount.toFixed(2)}`;
+
+					// ✅ تطبيق التأثيرات فوراً عند حدوث الخطأ
+					$validationMessage.text(errorMessage).show();
+					$customAmountInput.addClass('input-error'); // ✅ إضافة class الخطأ لمربع الإدخال
+					$customAmountInput.focus();
+					Toast.fire({ icon: 'error', title: 'Invalid price entered!' });
+					return;
+				}
+				priceToSend = customAmount;
+			}
+
+			// ... باقي كود الـ AJAX (لم يتغير) ...
+			const productId = $btn.data('product-id');
+			const cardSource = $btn.data('source');
+			const quantity = parseInt($('#product-quantity').val());
+			const originalText = $btn.html();
+			$btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+			$.ajax({
+				url: '/Products/addToCart',
+				type: 'POST',
+				data: { id: productId, quantity: quantity, cardSource: cardSource, selectedPrice: priceToSend },
+				success: function (response) {
+					if (response.success) {
+						Toast.fire({ icon: 'success', title: response.message || 'Added to cart!' });
+						updateGlobalCartCount();
+						$validationMessage.hide();
+						$customAmountInput.val('').removeClass('input-error');
+					} else {
+						Toast.fire({ icon: 'error', title: response.message || 'Failed to add to cart' });
+					}
+				},
+				error: function () { Toast.fire({ icon: 'error', title: 'An error occurred.' }); },
+				complete: function () { $btn.prop('disabled', false).html(originalText); }
+			});
+		});
+
+		// ✅ إزالة تأثير الخطأ بمجرد أن يبدأ المستخدم في التصحيح
+		$('input[name="customAmount"]').on('input', function() {
+			$('#price-validation-message').hide();
+			$(this).removeClass('input-error');
+		});
+
+			
+			/**
+			 * هذه الدالة تقوم بتحديث شكل أيقونة القلب للمنتج المعروض في الصفحة فقط
+			 * لتعكس حالته الحقيقية (هل هو في المفضلة أم لا).
+			 */
+			function updateProductDetailFavoriteIcon() {
+				// isUserLoggedIn هو متغير عام قادم من ملف الشيرد
+
+				// استهداف زر المفضلة الخاص بالمنتج في هذه الصفحة تحديداً
+		const $favButton = $('.product-action-wrapper .addToFavoritesBtn');
+				// إذا لم يكن زر المفضلة موجوداً في الصفحة، لا تفعل شيئاً
+					if ($favButton.length === 0) {
+			return;
+		}
+
+		const productId = $favButton.data('product-id');
+
+				if (isUserLoggedIn) {
+					// إذا كان المستخدم مسجلاً، اطلب قائمة المفضلة من السيرفر
+					$.get('/Products/GetUserFavorites', function (response) {
+						if (response.success && response.favorites) {
+							const isFavorited = response.favorites.includes(productId);
+							// تحديث شكل الأيقونة بناءً على الرد
+							$favButton.find('i').toggleClass('fas text-danger', isFavorited).toggleClass('far', !isFavorited);
+						}
+					});
+				} else {
+					// إذا كان زائراً، اقرأ القائمة من localStorage
+					const guestFavorites = JSON.parse(localStorage.getItem("guestFavorites") || "[]");
+					const isFavorited = guestFavorites.some(fav => fav.CardID == productId);
+					// تحديث شكل الأيقونة بناءً على القائمة المحلية
+					$favButton.find('i').toggleClass('fas text-danger', isFavorited).toggleClass('far', !isFavorited);
+				}
+			}
+
+			// 1. تحديث حالة أيقونة القلب عند تحميل الصفحة لأول مرة
+			updateProductDetailFavoriteIcon();
+
+			// 2. يمكنك وضع أي كود آخر خاص بصفحة تفاصيل المنتج هنا
+			//    (مثل تشغيل معرض الصور، أو أي مؤثرات بصرية أخرى).
+		});
+
+
+	</script>
+}
+
+
+
+
+
+
+<style>
+
+	@@media only screen and (max-width: 991px) {
+		.product-details-page .axil-shop-sidebar
+
+	{
+		position: static !important;
+		left: 0 !important;
+		width: auto !important;
+		padding: 0 !important;
+		background-color: transparent !important;
+		overflow: visible !important;
+		display: block !important;
+		transition: none !important;
+	}
+
+	}
+
+	/* ✅ لإخفاء الأسهم في Chrome وEdge دائمًا */
+	.input::-webkit-outer-spin-button,
+	.input::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	/* ✅ لإخفاء الأسهم في Firefox دائمًا */
+	.input {
+		-moz-appearance: textfield;
+	}
+
+	/* ✅ تنسيق الـ input */
+	.input {
+		border: none;
+		outline: none;
+		border-radius: 15px;
+		padding: 1em;
+		background-color: #ccc;
+		box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.3);
+		transition: 300ms ease-in-out;	
+	}
+
+		/* ✅ تأثير الفوكس */
+		.input:focus {
+			background-color: white;
+			transform: scale(1.05);
+			box-shadow: 7px 7px 50px #969696, -7px -7px 50px #ffffff;
+		}
+
+	input[name="customAmount"]:hover {
+		cursor: pointer; /* ✅ تغيير شكل مؤشر الفأرة إلى شكل اليد */
+		box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1), -5px -5px 15px #ffffff; /* ✅ إضافة ظل خفيف لتمييز الحقل */
+	}
+
+	#price-validation-message {
+		font-weight: 600;
+		transform: scale(1.02);
+		transition: all 0.2s ease-in-out;
+	}
+
+	/* ✅ هذا هو الشكل البارز لمربع الإدخال عند حدوث خطأ */
+	.input-error {
+		border-color: #d32f2f !important; /* حدود حمراء واضحة */
+		box-shadow: 0 0 8px rgba(255, 0, 0, 0.3); /* ظل أحمر خفيف (توهج) */
+	}
+</style>
+
+
+<style>
+	
+	/* ✅ القلب المملوء عند الإضافة */
+	.addToFavoritesBtn i.fas.fa-heart {
+		color: #ff0000 !important;
+	}
+
+	/* ✅ القلب الفارغ عند عدم الإضافة */
+	.addToFavoritesBtn i.far.fa-heart {
+		color: #999 !important;
+	}
+
+	/* ✅ القلب أثناء التحميل */
+	.addToFavoritesBtn i.fa-spinner {
+		color: #333333 !important;
+	}
+
+	.addToFavoritesBtn.active {
+		border: 1px solid #ff0000 !important;
+		background-color: rgba(255, 0, 0, 0.05);
+	}
+
+</style>

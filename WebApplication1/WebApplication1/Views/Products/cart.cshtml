@@ -1,0 +1,326 @@
+﻿@{
+    Layout = "~/Views/Shared/mainLayoutHeaderFooter.cshtml";
+    ViewBag.Title = "Cart";
+
+    
+    // تحقق من وجود منتجات مكررة في السلة وإجراء تصحيح تلقائي إذا لزم الأمر
+    if (Model?._cartItem != null && Model._cartItem.Any())
+    {
+        var groupedItems = Model._cartItem
+            .GroupBy(i => i.CardId)
+            .Where(g => g.Count() > 1)
+            .ToList();
+            
+        if (groupedItems.Any())
+        {
+            // هناك منتجات مكررة، يجب إجراء تصحيح
+            TempData["FixedDuplicates"] = true;
+            // لن نفعل شيئًا هنا، سنعتمد على عرض المنتجات كما هي
+        }
+    }
+}
+
+@model SemiColon.Models.ViewModel.cartViewModel
+
+<main class="main-wrapper">
+    @{
+
+        float totalAfterDiscount = 0;
+        decimal totalOrderAmount = 0;
+
+
+    }
+    <!-- Start Cart Area  -->
+    <div class="axil-product-cart-area axil-section-gap">
+        <div class="container">
+            <div class="axil-product-cart-wrap">
+                <div class="product-table-heading">
+                    <h4 class="title">Your Cart</h4>
+                    <a asp-action="removeFromCart" asp-controller="Products" class="cart-clear">Clear Shoping Cart</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table axil-product-table axil-cart-table mb--40">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="product-remove"></th>
+                                <th scope="col" class="product-thumbnail">Product</th>
+                                <th scope="col" class="product-title"></th>
+                                <th scope="col" class="product-price">Price</th>
+                                <th scope="col" class="product-quantity">Quantity</th>
+                                <th scope="col" class="product-subtotal">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model._cartItem != null && Model._cartItem.Any())
+                            {
+                                @foreach (var item in Model._cartItem)
+                                {
+                                    decimal subtotal = item.Quantity * item.Price;
+                                    <tr>
+                                        <td class="product-remove"><a asp-action="removeFromCart" asp-controller="Products" asp-route-id="@item.Id" class="remove-from-cart-btn" data-id="@item.Id"><i class="fal fa-times"></i></a></td>
+                                        <td class="product-thumbnail"><a asp-action="productDetails" asp-controller="Products" asp-route-id="@item.CardId"><img src="@item.ImageUrl" alt="Product Image"></a></td>
+                                        <td class="product-title"><a asp-action="productDetails" asp-controller="Products" asp-route-id="@item.CardId">@item.CardName</a></td>
+                                        <td class="product-price" data-title="Price">
+                                            @* السعر الرئيسي الذي يدفعه العميل (يظهر بخط عريض) *@
+                                            <span class="price-amount fw-bold">$@item.Price.ToString("0.00")</span>
+                                            
+                                            @* إذا كانت قيمة البطاقة مختلفة عن سعرها، نعرض القيمة بشكل إضافي *@
+                                            @if (item.RecipientAmount.HasValue && item.RecipientAmount != item.Price)
+                                            {
+                                                <br />
+                                                <small class="text-muted">(Value: $@item.RecipientAmount.Value.ToString("0.00"))</small>
+                                            }
+                                        </td>       
+                                        <td class="product-quantity" data-title="Qty">
+                                            <div class="pro-qty">
+                                                <a href="#" class="dec qtybtn" data-id="@item.Id">-</a>
+                                                <input type="number" class="quantity-input" value="@item.Quantity" readonly>
+                                                <a href="#" class="inc qtybtn" data-id="@item.Id">+</a>
+                                            </div>
+                                        </td>
+                                        <td class="product-subtotal" data-title="Subtotal"><span class="currency-symbol">$</span>@subtotal.ToString("0.00")</td>
+                                    </tr>
+                                    totalAfterDiscount += (float)subtotal;
+                                }
+                            }
+                            else if (Model._tempCart != null && Model._tempCart.Any())
+                            {
+                                @foreach (var item in Model._tempCart)                            
+                                {
+                                    float subtotal = item.Quantity * (float)item.Price;
+
+
+                                   <tr>
+                                        <td class="product-remove"><a asp-action="removeFromCart" asp-controller="Products" asp-route-id="@item.Id" class="remove-from-cart-btn" data-id="@item.Id"><i class="fal fa-times"></i></a></td>
+                                        <td class="product-thumbnail"><a asp-action="productDetails" asp-controller="Products" asp-route-id="@item.CardID"><img src="@item.ImageUrl" alt="Digital Product"></a></td>
+                                        <td class="product-title"><a asp-action="productDetails" asp-controller="Products" asp-route-id="@item.CardID">@item.CardName</a></td>
+
+                                        @*
+                                        *@
+                                        <td class="product-price" data-title="Price">
+                                            @* السعر الرئيسي الذي يدفعه العميل (يظهر بخط عريض) *@
+                                            <span class="price-amount fw-bold">$@item.Price.ToString("0.00")</span>
+
+                                            @* إذا كانت قيمة البطاقة مختلفة عن سعرها، نعرض القيمة بشكل إضافي *@
+                                            @if (item.RecipientAmount.HasValue && item.RecipientAmount != item.Price)
+                                            {
+                                                <br />
+                                                <small class="text-muted">(Value: $@item.RecipientAmount.Value.ToString("0.00"))</small>
+                                            }
+                                        </td>
+
+                                        <td class="product-quantity" data-title="Qty">
+                                            <div class="pro-qty">
+                                                <a href="#" class="dec qtybtn" data-id="@item.Id">-</a>
+                                                <input type="number" class="quantity-input" value="@item.Quantity" readonly>
+                                                <a href="#" class="inc qtybtn" data-id="@item.Id">+</a>
+                                            </div>
+                                        </td>
+                                        <td class="product-subtotal" data-title="Subtotal"><span class="currency-symbol">$</span>@subtotal.ToString("0.00")</td>
+                                    </tr>
+
+                                    totalAfterDiscount += subtotal;
+
+                                }
+
+
+
+                            }
+                           
+
+
+
+                        </tbody>
+
+                    </table>
+                    <br />
+                    <br />
+                    <br />
+                </div>
+                @* <div class="cart-update-btn-area" style="display:flex;justify-content:center;align-items:center;width:100%"> *@
+                @*     <div class="input-group product-cupon" style="display:flex;justify-content:center;align-items:center"> *@
+                @*         <input placeholder="Enter coupon code" type="text" style="width:70vh; padding-left:2vh"> *@
+                @*         <div class="product-cupon-btn"> *@
+                @*             <button type="submit" class="axil-btn btn-outline">Apply</button> *@
+                @*         </div> *@
+                @*     </div> *@
+                    @* <div class="update-btn"> *@
+                    @*     <a href="#" class="axil-btn btn-outline">Update Cart</a> *@
+                    @* </div> *@
+                </div>
+                <div class="row">
+                    <div class="col-xl-10 col-lg-10 offset-xl-1 offset-lg-1">
+                    <div class="axil-order-summery mt--80">
+                        <h5 class="title mb--20">Order Summary</h5>
+                        <div class="summery-table-wrap">
+                            <table class="table summery-table mb--30">
+                                <tbody>
+                                    <tr class="order-total">
+                                        <td>Total</td>
+                                        <td class="order-total-amount">$@totalAfterDiscount.ToString("0.00")</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        @{
+                            // التحقق من وجود منتجات في السلة
+                            bool cartHasItems = (Model._cartItem != null && Model._cartItem.Any()) ||
+                            (Model._tempCart != null && Model._tempCart.Any());
+                        }
+
+                        @if (Context.Session.GetString("UserId") != null)
+                        {
+                            // --- المستخدم مسجل دخوله ---
+                            // لنتحقق من سلته الخاصة مباشرة
+                            if (Model._cartItem != null && Model._cartItem.Any())
+                            {
+                                // مسجل ولديه منتجات -> اذهب لصفحة الدفع
+                                <a asp-action="checkout" asp-controller="Products" class="axil-btn btn-bg-primary checkout-btn">
+                                    Process to Checkout
+                                </a>
+                            }
+                            else
+                            {
+                                // مسجل ولكن ليس لديه منتجات -> اذهب لصفحة التسوق
+                                <a asp-action="Shopp" asp-controller="Products" class="axil-btn btn-bg-primary checkout-btn">
+                                    Shop First To Checkout
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            // --- المستخدم زائر (غير مسجل) ---
+                            // يجب أن يسجل دخوله أولاً للانتقال للدفع
+                            <a asp-action="signIn" asp-controller="User" class="axil-btn btn-bg-primary checkout-btn">
+                                Login to Checkout
+                            </a>
+                        }
+                    </div>
+                    @* <div class="alert alert-warning">
+                        <p>معلومات تصحيح الأخطاء:</p>
+                        <p>عدد المنتجات في _cartItem: <strong>@(Model._cartItem?.Count() ?? 0)</strong></p>
+                        <p>عدد المنتجات في _tempCart: <strong>@(Model._tempCart?.Count() ?? 0)</strong></p>
+                    </div> *@
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Cart Area  -->
+
+</main>
+
+
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+        // دالة لتحديث الإجمالي في ملخص الطلب
+        function updateOrderTotal() {
+            var total = 0;
+            $('.product-subtotal').each(function() {
+                // التأكد من أن الصف مرئي قبل إضافة قيمته
+                if ($(this).closest('tr').is(':visible')) {
+                    var subtotalText = $(this).text().trim().replace('$', '');
+                    var subtotal = parseFloat(subtotalText);
+                    if (!isNaN(subtotal)) {
+                        total += subtotal;
+                    }
+                }
+            });
+            
+            $('.order-total-amount').text('$' + total.toFixed(2));
+            
+            if (total === 0 || $('tbody tr').length === 0 || $('tbody tr:visible').length === 0) {
+                $('.axil-order-summery').hide();
+                $('tbody').html('<tr><td colspan="6" class="text-center p-4"><div class="alert alert-info">Your cart is empty.</div></td></tr>');
+            } else {
+                $('.axil-order-summery').show();
+            }
+        }
+
+        // معالج حدث لزيادة أو إنقاص الكمية
+        $('.qtybtn').on('click', function (e) {
+            e.preventDefault();
+            var $button = $(this);
+            var id = $button.data('id');
+            var $row = $button.closest('tr');
+            var $quantityInput = $row.find('.quantity-input');
+            var price = parseFloat($row.find('.product-price').text().trim().replace('$', ''));
+            var isInc = $button.hasClass('inc');
+            var currentQty = parseInt($quantityInput.val());
+
+            var newQty = isInc ? currentQty + 1 : currentQty - 1;
+
+            if (newQty < 1) {
+                // إذا وصلت الكمية لصفر، تعامل معها كحذف
+                $row.find('.remove-from-cart-btn').trigger('click');
+                return;
+            }
+            
+            $button.prop('disabled', true);
+
+            $.ajax({
+                url: isInc ? '/Products/inc' : '/Products/dec',
+                type: 'POST',
+                data: { id: id },
+                success: function (response) {
+                    if (response.success) {
+                        $quantityInput.val(response.newQuantity);
+                        var newSubtotal = (price * response.newQuantity).toFixed(2);
+                        $row.find('.product-subtotal').html(`<span class="currency-symbol">$</span>${newSubtotal}`);
+                        updateOrderTotal();
+                        updateGlobalCartCount(); // ✅ استدعاء الدالة العامة
+                    } else {
+                        Toast.fire({ icon: 'error', title: response.message || 'Failed to update quantity.' });
+                    }
+                },
+                error: () => Toast.fire({ icon: 'error', title: 'An error occurred.' }),
+                complete: () => $button.prop('disabled', false)
+            });
+        });
+
+        // معالج حدث لحذف عنصر من السلة
+        // ملاحظة: تم تغيير الكلاس من remove-wishlist إلى remove-from-cart-btn ليكون أوضح
+        $(document).on('click', '.remove-from-cart-btn', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            var $row = $(this).closest('tr');
+            
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to remove this item from your cart?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, remove it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/Products/removeFromCart',
+                        type: 'POST',
+                        data: { id: id, isAjax: true },
+                        success: function(response) {
+                            if (response.success) {
+                                $row.fadeOut(400, function() {
+                                    $(this).remove();
+                                    updateOrderTotal();
+                                });
+                                Toast.fire({ icon: 'success', title: 'Item removed successfully!' });
+                                updateGlobalCartCount(); // ✅ استدعاء الدالة العامة
+                            } else {
+                                Toast.fire({ icon: 'error', title: response.message || 'Failed to remove item.' });
+                            }
+                        },
+                        error: () => Toast.fire({ icon: 'error', title: 'An error occurred.' })
+                    });
+                }
+            });
+        });
+        
+        // استدعاء أولي لتحديث الإجمالي عند تحميل الصفحة
+        updateOrderTotal();
+    });
+</script>
+}
