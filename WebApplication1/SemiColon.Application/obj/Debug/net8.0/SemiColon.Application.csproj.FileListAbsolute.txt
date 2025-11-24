@@ -1,0 +1,16 @@
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\bin\Debug\net8.0\SemiColon.Application.deps.json
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\bin\Debug\net8.0\SemiColon.Application.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\bin\Debug\net8.0\SemiColon.Application.pdb
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\bin\Debug\net8.0\SemiColon.Models.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\bin\Debug\net8.0\SemiColon.Models.pdb
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.csproj.AssemblyReference.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.AssemblyInfoInputs.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.AssemblyInfo.cs
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.csproj.CoreCompileInputs.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.sourcelink.json
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColo.2128CEB8.Up2Date
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\refint\SemiColon.Application.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\SemiColon.Application.pdb
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Application\obj\Debug\net8.0\ref\SemiColon.Application.dll

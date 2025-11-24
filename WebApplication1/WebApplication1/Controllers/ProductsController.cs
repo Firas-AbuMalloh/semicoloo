@@ -17,7 +17,9 @@ using SemiColon.ServicesApi;
 using System.Diagnostics;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 using Reloadly.Airtime.Dto.Response;
-using SemiColon.Service;
+using SemiColon.Application.Services.Reloadly;
+using SemiColon.Application.Services.Caching;
+using SemiColon.Application.Services.Pricing;
 
 namespace SemiColon.Controllers
 {
@@ -30,7 +32,7 @@ namespace SemiColon.Controllers
         private readonly TotalCountCacheService _countCache;
         private readonly GiftCardCacheService _giftCardCache;
         private readonly BrandAndCountryCacheService _brandAndCountryCache; // ✅ جديد
-        private readonly PricingService _pricingService; // ✅ أضف هذا السطر
+        private readonly IPricingService _pricingService;
 
 
 
@@ -50,7 +52,7 @@ namespace SemiColon.Controllers
             TotalCountCacheService countCache,
             GiftCardCacheService giftCardCache,
             BrandAndCountryCacheService brandAndCountryCache,
-            PricingService pricingService)
+            IPricingService pricingService)
         {
             _Db = Db;
 

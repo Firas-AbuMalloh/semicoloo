@@ -3,7 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35913.81
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemiColon", "WebApplication1\SemiColon.csproj", "{839AC8EC-D0E0-402B-AA30-B141683538B2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemiColon.Web", "WebApplication1\SemiColon.Web.csproj", "{839AC8EC-D0E0-402B-AA30-B141683538B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemiColon.Models", "SemiColon.Models\SemiColon.Models.csproj", "{AA62C231-8AE6-45C8-9F2B-5A51D2E62F10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemiColon.Application", "SemiColon.Application\SemiColon.Application.csproj", "{145A536B-E834-424F-AB54-586B68E37DE3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{839AC8EC-D0E0-402B-AA30-B141683538B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{839AC8EC-D0E0-402B-AA30-B141683538B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{839AC8EC-D0E0-402B-AA30-B141683538B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA62C231-8AE6-45C8-9F2B-5A51D2E62F10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA62C231-8AE6-45C8-9F2B-5A51D2E62F10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA62C231-8AE6-45C8-9F2B-5A51D2E62F10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA62C231-8AE6-45C8-9F2B-5A51D2E62F10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{145A536B-E834-424F-AB54-586B68E37DE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{145A536B-E834-424F-AB54-586B68E37DE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{145A536B-E834-424F-AB54-586B68E37DE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{145A536B-E834-424F-AB54-586B68E37DE3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

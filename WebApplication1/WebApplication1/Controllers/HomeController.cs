@@ -2,12 +2,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SemiColon.Models;
-using WebApplication1.Models;
 using Microsoft.AspNetCore.Http;
 using SemiColon.Models.ViewModel;
 using Newtonsoft.Json;
 using System.Net.Mail;
 using System.Net;
+using SemiColon.Web.Models.ViewModel;
 
 namespace SemiColon.Controllers
 {

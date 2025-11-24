@@ -1,16 +1,20 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using SemiColon.Models;
-using SemiColon.Controllers;
-using Microsoft.AspNetCore.Http;
-using SemiColon.Models.ViewModel;
-using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
-using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using SemiColon.Application.Auth;
+using SemiColon.Application.Auth.Dtos;
+using SemiColon.Application.Security;
+using SemiColon.Controllers;
+using SemiColon.Models;
+using SemiColon.Models.ViewModel;
+using System.Text.Json;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 using JsonSerializer = System.Text.Json.JsonSerializer;
+
 
 namespace SemiColon.Controllers
 {
@@ -18,16 +22,19 @@ namespace SemiColon.Controllers
     {
         private readonly MyDbContext _Db;
         private readonly IConfiguration _configuration;
-        public UserController(MyDbContext db, IConfiguration configuration)
+        private readonly IAuthService _authService;
+
+        public UserController(MyDbContext db, IConfiguration configuration, IAuthService authService)
         {
             _Db = db;
             _configuration = configuration;
+            _authService = authService;
         }
+
         public IActionResult signIn()
         {
             return View(new SemiColon.Models.ViewModel.LoginViewModel());
         }
-
 
 
         [ValidateAntiForgeryToken]
@@ -39,37 +46,27 @@ namespace SemiColon.Controllers
                 return Json(new { success = false, message = "Please fill in all required fields correctly." });
             }
 
-            var user = await _Db.Users.FirstOrDefaultAsync(u => u.Email == model.Email);
-            if (user == null)
+            var request = new LoginRequest
             {
-                return Json(new { success = false, message = "Invalid email or password." });
+                Email = model.Email,
+                Password = model.Password
+            };
+
+            var result = await _authService.LoginAsync(request);
+
+            if (!result.Success || !result.UserId.HasValue)
+            {
+                return Json(new { success = false, message = result.Message });
             }
 
-            bool isValid = PasswordHasher.VerifyPassword(model.Password, user.PasswordHash, user.PasswordSalt);
-            if (!isValid)
-            {
-                return Json(new { success = false, message = "Invalid email or password." });
-            }
+            HttpContext.Session.SetString("UserId", result.UserId.Value.ToString());
+            HttpContext.Session.SetString("Username", result.Username ?? string.Empty);
+            HttpContext.Session.SetString("Useremail", result.Email ?? string.Empty);
+            HttpContext.Session.SetString("UserRole", result.Role ?? string.Empty);
 
-            if (!user.IsVerified.GetValueOrDefault())
-            {
-                return Json(new { success = false, message = "Your account is blocked. Please contact support." });
-            }
-
-            user.LastLogin = DateTime.Now;
-            await _Db.SaveChangesAsync();
-
-            // ✅ حفظ بيانات الجلسة
-            HttpContext.Session.SetString("UserId", user.Id.ToString());
-            HttpContext.Session.SetString("Username", user.Username);
-            HttpContext.Session.SetString("Useremail", user.Email);
-            HttpContext.Session.SetString("UserRole", user.Role);
-
-            // ✅ وضع علامة تسجيل دخول لتفعيل سكربت نقل البيانات من localStorage
             TempData["JustLoggedIn"] = true;
 
-            // ✅ تحديد رابط التحويل حسب الدور
-            string redirectUrl = user.Role == "Admin"
+            string redirectUrl = result.Role == "Admin"
                 ? Url.Action("adminProfile", "User")
                 : Url.Action("Index", "Home");
 
@@ -77,7 +74,8 @@ namespace SemiColon.Controllers
         }
 
 
-// ✅ الخطوة 3: أكشن جديد في الكنترولر لنقل البيانات من localStorage إلى الداتا بيس
+
+        // ✅ الخطوة 3: أكشن جديد في الكنترولر لنقل البيانات من localStorage إلى الداتا بيس
         [HttpPost]
         public async Task<IActionResult> ImportFavoritesFromLocalStorage([FromBody] List<temporaryFavorite> favorites)
         {
@@ -217,56 +215,52 @@ namespace SemiColon.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult CheckSignUp(RegisterViewModel model)
+        public async Task<IActionResult> CheckSignUp(RegisterViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                // Check if username already exists
-                if (_Db.Users.Any(u => u.Username == model.Username))
-                {
-                    ModelState.AddModelError("Username", "This username is already taken");
-                    return View("SignUp", model);
-                }
-
-                // Check if email already exists
-                if (_Db.Users.Any(u => u.Email == model.Email))
-                {
-                    ModelState.AddModelError("Email", "This email is already registered");
-                    return View("SignUp", model);
-                }
-
-                // Password hashing
-                (byte[] passwordHash, byte[] passwordSalt) = PasswordHasher.HashPassword(model.Password);
-
-                // Create new User object and assign values
-                var user = new User
-                {
-                    Username = model.Username,
-                    Email = model.Email,
-                    PasswordHash = passwordHash,
-                    PasswordSalt = passwordSalt,
-                    FirstName = model.FirstName,
-                    LastName = model.LastName,
-                    Country = model.Country,
-                    PhoneNumber = model.PhoneNumber,
-                    CreatedAt = DateTime.Now,
-                    IsVerified = true,
-                    Role = "User",
-                    ProfileImageUrl = "profileImg.png"
-                };
-
-                _Db.Users.Add(user);
-                _Db.SaveChanges();
-
-                TempData["SuccessMessage"] = "Registration successful! Please sign in with your new account.";
-                return RedirectToAction("SignIn");
+                return View("SignUp", model);
             }
 
-            // If we reach here, model validation failed
-            return View("SignUp", model);
+            var request = new RegisterRequest
+            {
+                Username = model.Username,
+                Email = model.Email,
+                Password = model.Password,
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                Country = model.Country,
+                PhoneNumber = model.PhoneNumber
+            };
+
+            var result = await _authService.RegisterAsync(request);
+
+            if (!result.Success)
+            {
+                if (result.UsernameExists)
+                {
+                    ModelState.AddModelError("Username", result.ErrorMessage ?? "This username is already taken");
+                }
+
+                if (result.EmailExists)
+                {
+                    ModelState.AddModelError("Email", result.ErrorMessage ?? "This email is already registered");
+                }
+
+                if (!result.UsernameExists && !result.EmailExists && !string.IsNullOrEmpty(result.ErrorMessage))
+                {
+                    ModelState.AddModelError(string.Empty, result.ErrorMessage);
+                }
+
+                return View("SignUp", model);
+            }
+
+            TempData["SuccessMessage"] = "Registration successful! Please sign in with your new account.";
+            return RedirectToAction("SignIn");
         }
 
-       
+
+
 
         public async Task<IActionResult> profile()
         {

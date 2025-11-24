@@ -1,0 +1,15 @@
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.csproj.AssemblyReference.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.AssemblyInfoInputs.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.AssemblyInfo.cs
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.csproj.CoreCompileInputs.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.sourcelink.json
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\bin\Debug\net8.0\SemiColon.Models.deps.json
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\bin\Debug\net8.0\SemiColon.Models.runtimeconfig.json
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\bin\Debug\net8.0\SemiColon.Models.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\bin\Debug\net8.0\SemiColon.Models.pdb
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\refint\SemiColon.Models.dll
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.pdb
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\SemiColon.Models.genruntimeconfig.cache
+C:\Users\feras.abumallouh\Desktop\semicoloo\WebApplication1\SemiColon.Models\obj\Debug\net8.0\ref\SemiColon.Models.dll

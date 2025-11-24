@@ -1,4 +1,6 @@
-﻿namespace SemiColon.Models.ViewModel
+﻿using SemiColon.Web.Models.ViewModel;
+
+namespace SemiColon.Models.ViewModel
 {
     public class indexViewModel
     {

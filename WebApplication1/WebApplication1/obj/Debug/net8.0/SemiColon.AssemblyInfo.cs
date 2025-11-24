@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SemiColon")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8f698ef44204ea9294d72dede735476949a328d")]
 [assembly: System.Reflection.AssemblyProductAttribute("SemiColon")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SemiColon")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

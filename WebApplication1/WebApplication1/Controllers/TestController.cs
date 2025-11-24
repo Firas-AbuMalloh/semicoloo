@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using SemiColon.Application.Dtos;
+using SemiColon.Application.Services.Reloadly;
 using SemiColon.Models;
 using SemiColon.Models.ViewModel;
 using SemiColon.ServicesApi;
@@ -39,7 +41,7 @@ public class TestController : Controller
                 .OrderBy(c => c.ProductName)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(card => new GiftCardViewModel
+                .Select(card => new GiftCardDtos
                 {
                     ProductId = card.Id,
                     ProductName = card.ProductName,
@@ -107,7 +109,7 @@ public class TestController : Controller
 
         string cacheKey = $"cards_page_{page}_cat_{category}";
 
-        if (!_cache.TryGetValue(cacheKey, out List<GiftCardViewModel> cards))
+        if (!_cache.TryGetValue(cacheKey, out List<GiftCardDtos> cards))
         {
             cards = await _db.GiftCardsReloadlyApis
                 .AsNoTracking()
@@ -115,7 +117,7 @@ public class TestController : Controller
                 .OrderBy(c => c.ProductName)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(card => new GiftCardViewModel
+                .Select(card => new GiftCardDtos
                 {
                     ProductId = card.Id,
                     ProductName = card.ProductName,

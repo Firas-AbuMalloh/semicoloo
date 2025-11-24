@@ -3,9 +3,15 @@ using Microsoft.AspNetCore.CookiePolicy;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using SemiColon.Application.Auth;
+using SemiColon.Application.Services.Caching;
+using SemiColon.Application.Services.Pricing;
+using SemiColon.Application.Services.Reloadly;
+using SemiColon.Application.Services.Sync;
 using SemiColon.Models;
-using SemiColon.Service;
+using SemiColon.Models.Models.Debug;
 using SemiColon.ServicesApi;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,20 +31,26 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 
 
 builder.Services.AddMemoryCache();
+
+
+// Reloadly services
 builder.Services.AddScoped<ReloadlySyncService>();
 builder.Services.AddScoped<ReloadlyAuthService>();
+
+// Caching services
+builder.Services.AddSingleton<GiftCardCacheService>();
 builder.Services.AddScoped<CategoryCacheService>();
 builder.Services.AddScoped<TotalCountCacheService>();
-builder.Services.AddHostedService<GiftCardSyncBackgroundService>();
-builder.Services.AddSingleton<GiftCardCacheService>();
 builder.Services.AddScoped<BrandAndCountryCacheService>();
 
-builder.Services.AddScoped<PricingService>();
+// Pricing & Auth
+builder.Services.AddScoped<IPricingService, PricingService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 
-// في Program.cs
-builder.Services.AddSingleton<GiftCardCacheService>(); // تأكد من أن خدمة الكاش مسجلة كـ Singleton
-builder.Services.AddHostedService<CacheWarmerService>(); // ✅ أضف هذا السطر لتشغيل الخدمة
+// Background hosted services
+builder.Services.AddHostedService<GiftCardSyncBackgroundService>();
+builder.Services.AddHostedService<CacheWarmerService>();
 
 
 
@@ -87,6 +99,16 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+}
+using (var scope = app.Services.CreateScope())
+{
+    var ctx = scope.ServiceProvider.GetRequiredService<MyDbContext>();
+    var dump = EfModelDebugger.DumpRelationships(ctx);
+
+    // اطبعه في الـ Output Window أو اكتبه في ملف
+    Console.WriteLine("===== EF Relationships =====");
+    Console.WriteLine(dump);
+    File.WriteAllText("ef-relationships.txt", dump);
 }
 
 app.UseHttpsRedirection();

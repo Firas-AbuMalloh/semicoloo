@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj": {}
+    "C:\\Users\\feras.abumallouh\\Desktop\\semicoloo\\WebApplication1\\WebApplication1\\SemiColon.csproj": {}
   },
   "projects": {
-    "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj": {
+    "C:\\Users\\feras.abumallouh\\Desktop\\semicoloo\\WebApplication1\\WebApplication1\\SemiColon.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj",
+        "projectUniqueName": "C:\\Users\\feras.abumallouh\\Desktop\\semicoloo\\WebApplication1\\WebApplication1\\SemiColon.csproj",
         "projectName": "SemiColon",
-        "projectPath": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\SemiColon.csproj",
+        "projectPath": "C:\\Users\\feras.abumallouh\\Desktop\\semicoloo\\WebApplication1\\WebApplication1\\SemiColon.csproj",
         "packagesPath": "C:\\Users\\feras.abumallouh\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\feras.abumallouh\\Desktop\\WebApplication1\\WebApplication1\\obj\\",
+        "outputPath": "C:\\Users\\feras.abumallouh\\Desktop\\semicoloo\\WebApplication1\\WebApplication1\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
